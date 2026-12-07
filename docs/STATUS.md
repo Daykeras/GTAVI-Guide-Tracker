@@ -18,8 +18,8 @@ Last updated 2026-12-07.
 ## Open
 
 - Exact place of Gil's Kalinga .50 (given by a safe-cracking script).
-- 3 weapon variants used in story missions and 6 standouts still show only an area (Itali RSX, Torlan, Seashark,
-  Tao, Squalo, Carbon RS); 3 standouts have no place.
+- 3 weapon variants used in story missions still show only an area (Roxy's W-10, Bae-Luxe's W-10, Francisco's LMG 6).
+- 1 standout has no place on the map ('84 Karin Rebel, a gift). No standout shows an area ring.
 - 379 cosmetics are given by story-flow steps with no titled mission nearby; the conditions in front of those steps
   are not decoded. Race-completion and standout-found vehicle wraps are expected to be among them.
 - 13 cap, glasses and mask pick-ups and a few luxury watches have no place yet.
