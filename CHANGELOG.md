@@ -3,10 +3,20 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: pick one collectible, see its places and its boxes
+
+- **Collectibles tab:** click a name in a list (cards, watches, magazines and the like) and the map shows only that
+  entry's fixed places. For one of the 93 Standard cards that the small yellow boxes can give, the map adds those
+  boxes as yellow dots, each with the chance for that card per restock (about 0.3% to 0.4%; worked out from the
+  game files, not measured in the game). "Show everything again" clears the choice.
+- The two box models are now both called "small yellow box" (one sits on things, one is fixed to a wall).
+- The chance does not use the one area that gives the sitting box different contents, because which area applies
+  to a box is not worked out.
+
 ## 2026-12-07: random cards in lockboxes, Manly Gaze placed
 
 - **Cards from containers.** The game files hold a pool of 93 Standard cards that some container layouts draw one
-  card from. The Containers tab now also shows the containers that can do this: the small yellow lockboxes: the model that sits on things (about 30% of its
+  card from. The Containers tab now also shows the containers that can do this: the small yellow boxes: the model that sits on things (about 30% of its
   restocks by the layout shares) and the model fixed to walls (about 40%). That both are the small yellow box is a
   player report. The 93 cards are
   marked on the Collectibles tab. An earlier reading that containers never give a card at random was wrong: it had
