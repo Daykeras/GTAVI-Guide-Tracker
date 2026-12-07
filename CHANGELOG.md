@@ -3,6 +3,18 @@
 Newest first. Each entry names the research pass it came from; the full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: exact spots instead of area rings (pass 127)
+
+- **Weapon variants in containers:** Copperheads W-14, Mercenary LMG 6 and Cargo H&L .38 now show the exact container.
+- **Weapon variants bought in a shop:** seven more show the shop itself (27 in all), among them Dazzler DW-9,
+  Neon Sunset Type 9, Woodhatch Longshot, Basher Gorse 425, Nitepower AZ1200, Nightmare KZ-59 and Mossy Mediator.
+- **Standouts:** 19 more have an exact spot: 14 inside containers, 2 helicopters on their roof spawn, and 3 placed by
+  a story layout. Area rings on the Standouts tab went from 25 to 11.
+- **Events:** 11 scenes are removed. Their row in the game's content table is switched off and no save ever listed
+  them, so the game never offers them.
+- How it was found: a container with fixed content is either a keyed box in a story layout or a map object that
+  carries the layout; the layout names the weapon or a one-car vehicle set.
+
 ## 2026-12-07: first public version
 
 - Renamed to **GTA VI Event Guide Tracker** and published to GitHub Pages (pass 126).

@@ -23,7 +23,7 @@ tab** button and there is a **Reset all tabs** button. Clearing your browser dat
 |---|---|
 | Collectibles and stunts | 17 kinds on the map: basketball hoops, street art, scan targets, stunt jumps, base jumps, under-the-bridge flights, knife flights, flamingos, luxury watches, magazines, treasures, collectible cards, library books, doubloons, meteorites, flyers and posters |
 | Animals and fish | The Compendium animal lists, with the places and zones where each one appears |
-| Events | 404 world events and scenes, where they happen, who can start them, what they depend on, and whether the game still offers them in your save |
+| Events | 393 world events and scenes, where they happen, who can start them, what they depend on, and whether the game still offers them in your save |
 | Vehicles | Registerable vehicles and where they are parked or appear, with the chance where it is not certain |
 | Standouts | Standout (special version) vehicles and where they are parked |
 | Weapons, Weapon variants | Weapons and 130 variants: shop, pick-up, container or story place |
