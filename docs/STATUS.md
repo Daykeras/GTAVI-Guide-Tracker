@@ -13,8 +13,9 @@ Last updated 2026-12-07.
 - **Vehicles and standouts:** parking spots and appearance chances from the level files.
 - **Weapons and variants:** 130 variants; 20 shop variants with an exact shop dot.
 - **Clothing, tattoos and other cosmetics:** 858 named unlocks from the save's unlock table, 210 award rows.
-- **Containers:** the 34 containers that hold a collectible, a standout vehicle or a weapon variant.
-- **Magazines, books and comics:** 26 of the 27 entries placed.
+- **Containers:** 492 containers that hold, or can draw at random, a collectible, a standout vehicle or a weapon
+  variant (454 of them are boxes that can draw one of 93 Standard cards).
+- **Magazines, books and comics:** 27 of the 27 entries placed (Manly Gaze from a player report confirmed in the game).
 - **Tracking:** from a save (read in the browser only) or by hand (browser local storage, with reset buttons).
 
 ## Open
@@ -22,7 +23,7 @@ Last updated 2026-12-07.
 - Containers: which area's contents apply to an object without its own layout; containers put out by missions and
   events; which containers get which timer (the tag names in the game code are not recovered); none of the tab was
   checked in the game.
-- No place found for: 1 watch (B&G Ark Royal Quantum, Titanium & Gray), 1 magazine (probably Manly Gaze), 2 meteorites,
+- No place found for: 1 watch (B&G Ark Royal Quantum, Titanium & Gray), 2 meteorites,
   Raul's CQB 556, the Dodo (a mission animal). Base weapons without a map place are left as they are (shop stock).
 - Book places are map objects; whether every copy can be read is not checked.
 - Exact place of Gil's Kalinga .50 (given by a safe-cracking script).

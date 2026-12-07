@@ -3,6 +3,18 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: random cards in lockboxes, Manly Gaze placed
+
+- **Cards from containers.** The game files hold a pool of 93 Standard cards that some container layouts draw one
+  card from. The Containers tab now also shows the containers that can do this: a lockbox model (about 30% of its
+  restocks by the layout shares) and a second box model the files call "phone box 06c" (about 40%). The 93 cards are
+  marked on the Collectibles tab. An earlier reading that containers never give a card at random was wrong: it had
+  missed this kind of slot. The percentages are computed from the files, not measured in the game; lockboxes that
+  carry their own fixed layout are shown only if that layout has the card slot.
+- **Manly Gaze** (the magazine that had no place) is now at the apple orchard in Manifest Canyon. This is a player
+  report confirmed in the game, not a place from the files; the dot is the spawn point of a card that lies beside it.
+- Still without a place: 1 watch, 2 meteorites. Events, animals, vehicles and clothing did not change.
+
 ## 2026-12-07: books and comics, one more watch, smaller Containers tab
 
 - **Books and comics:** the game's "Magazines, Books & Comics" list has 27 entries; the page had only the 11
