@@ -3,6 +3,17 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: map fits the window, rings no longer cover dots
+
+- **Map:** at the lowest zoom the map now fits inside its box in both directions, so the southern part is visible
+  without scrolling. It adapts when the window changes size. Tested at two window sizes on a desktop browser only.
+- **Area rings:** a ring no longer takes the mouse, so the dots under it can be pointed at and clicked.
+- **Mission weapons:** Roxy's W-10, Bae-Luxe's W-10 and Francisco's LMG 6 no longer draw an area ring. Their rows say
+  they have no fixed spot. Not done: the page cannot tell from a save whether their mission is already behind you.
+- **Weapon places:** places less than 20 m apart are shown as one dot. A weapon that an event puts out in several
+  places (for example the Furry DW-9, four places) now says on each dot that it is one of those places.
+- **Limits text:** corrected. A few container entries in the save do stay; which ones and why is not traced yet.
+
 ## 2026-12-07: eight more standouts show an exact spot
 
 - **Standouts:** eight standouts that showed an area ring now show an exact spot. Five are map parking spots
