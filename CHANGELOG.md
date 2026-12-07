@@ -3,6 +3,17 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: Nearest missing tab, data loaded per tab
+
+- **Nearest missing** is now its own tab and covers what the other tabs track with a place on the map:
+  collectibles, events, animals and fish, vehicles, standouts, weapons and variants, clothing. A slider sets how many
+  are listed (1 to 20, 10 to start with) and each kind can be switched off. For an animal or a vehicle the place is
+  the nearest map square where it can turn up, so several animals often show the same distance. Cosmetics that are
+  not clothing awards and containers are not in the list.
+- **Loading:** the page is now 1.9 MB. The animal squares, the vehicle squares and the base map are separate files
+  in `data/`, fetched when first needed. If you keep a copy of the page, keep the `data` folder beside it.
+- The source label "partly my reading" is now "weak inference".
+
 ## 2026-12-07: card boxes from your save, nearest missing, set progress, lighter page
 
 - **Boxes that hold a card right now.** A switch on the Collectibles and Containers tabs (off to start with) marks

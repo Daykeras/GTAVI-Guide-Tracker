@@ -9,6 +9,7 @@ This repository is the published copy. It is a git checkout that lives inside th
     GTA VI Research/Claude-Work/publish/GTAVI-Guide-Tracker/     <- this repository (origin: github.com/Daykeras/GTAVI-Guide-Tracker)
     GTA VI Research/Claude-Work/guide/GTA6_Save_Finder.html      <- the built page (becomes index.html here)
     GTA VI Research/Claude-Work/guide/finder_map, finder_pics    <- map tiles and pictures (copied here)
+    GTA VI Research/Claude-Work/guide/data                       <- data files the page fetches per tab (copied here as data/)
     GTA VI Research/Claude-Work/winharness/build_finder_page.py  <- builds the page
     GTA VI Research/Claude-Work/winharness/finder_page_template2.html  <- page template (all page code)
     GTA VI Research/Claude-Work/docs/traces/                     <- research notes, one section per pass
@@ -21,7 +22,7 @@ The page is one self-contained HTML file: data and code are inside it; only the 
 1. Change the data scripts or the template in `winharness/`, never `index.html` by hand.
 2. Rebuild: `python -X utf8 winharness/build_finder_page.py` (writes `guide/GTA6_Save_Finder.html`).
 3. Test the page with and without a save.
-4. Copy `guide/GTA6_Save_Finder.html` to `index.html` here; copy any new files of `finder_map` and `finder_pics`.
+4. Copy `guide/GTA6_Save_Finder.html` to `index.html` here; copy any new files of `finder_map` and `finder_pics`. Copy the whole `guide/data` folder to `data` each time: the page and its data files are built together and must match.
 5. Add an entry at the top of `CHANGELOG.md`; update `docs/STATUS.md` and the README if features or counts changed.
 6. Commit and push to `main`. GitHub Pages serves the `main` branch root; the site updates a minute or two later.
 
