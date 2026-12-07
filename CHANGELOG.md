@@ -3,6 +3,15 @@
 Newest first. Each entry names the research pass it came from; the full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: more exact standout spots, sea treasures, Wyman shell cars (pass 128)
+
+- **Standouts:** six more exact spots (two more container cars, two map parking spots, one interior parking spot, one
+  story-layout car). Area rings on the Standouts tab are down to 6.
+- **New on the Collectibles tab:** 15 named sea treasures (Astrolabe, Lover's Grail, Golden Fish and others) and the
+  15 shell cars for Wyman. Both are read from a loaded save like the other collectibles.
+- **Opened containers:** checked. The save only keeps a short-lived list of recently changed world objects, not a
+  lasting record of every container opened, so the page does not show it. See "Limits and sources".
+
 ## 2026-12-07: exact spots instead of area rings (pass 127)
 
 - **Weapon variants in containers:** Copperheads W-14, Mercenary LMG 6 and Cargo H&L .38 now show the exact container.
