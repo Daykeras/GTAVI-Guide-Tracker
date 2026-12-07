@@ -3,6 +3,11 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: missable notes reworded
+
+- The missable notes now state that the game has no mission replay (player report) and that a place can stay closed
+  after its mission even where the weapon is still there. No other change.
+
 ## 2026-12-07: items that player guides call missable are marked
 
 - **Weapon variants:** 7 variants now carry a note saying player guides call them missable and how: Donnie's H&L .38,
