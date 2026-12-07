@@ -3,6 +3,20 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: items that player guides call missable are marked
+
+- **Weapon variants:** 7 variants now carry a note saying player guides call them missable and how: Donnie's H&L .38,
+  Monty's 1922, Gil's Kalinga .50, Francisco's LMG 6, Gutterball Moreland 850, Pete's KZ-59 and (one source only)
+  CPD Moreland 850. These notes are player reports, not game data. For 6 of them the mission the guides name exists
+  in the game's own mission list, so with a save loaded the row says whether you have the weapon, or whether that
+  mission is not reached, under way, or finished without it.
+- **Standouts:** Vanessa's Growler and KD's SFB 1000 carry a player-guide note (the second from one source only).
+- **Corrected:** Francisco's LMG 6 no longer says there is nothing to pick up. Guides say it lies on the ground in
+  VCIA Takedown; the game code gives its award from that mission's script.
+- **Limits:** tested with one save, which has 5 of the 7 weapons; the "finished without it" message is untested.
+  The lists in the guides are not complete and disagree in places.
+- Sources: fandomwire.com (missables checklist), u7buy.com (missable content), gtabase.com, gta6.house, leonidahub.org.
+
 ## 2026-12-07: weapon variants given by an award show whether a save missed them
 
 - **Weapon variants:** 15 variants have an award of their own that a mission, event or story step gives. Their rows
