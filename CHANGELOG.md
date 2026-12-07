@@ -3,12 +3,24 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: opened containers, how long the save keeps them
+
+- **Traced in the game code:** each opened-container entry has a timer type of 0, 1 or 5. Type 0 has no timer and
+  stays. Types 1 and 5 end that many in-game days after the entry was made.
+- **Checked against 49 saves:** no type 1 entry was older than 1 day and no type 5 entry older than 5 days
+  (1,060 entries); type 0 entries were up to 100 days old.
+- **On the map:** each grey square now says which type it is and, for a timed one, how many in-game days are left
+  at most. In the test save the 21 squares are 12 without a timer, 5 that get deleted and 4 that get kept.
+- **Correction:** the entry below first said all 21 squares were the kind that gets deleted. That was a mistake in
+  my test, not in the page; the sentence is removed.
+- **Not known:** which containers get which type (it comes from tags on the object whose names could not be
+  recovered), whether a deleted entry means the loot is back, and what else can remove a type 0 entry.
+
 ## 2026-12-07: opened containers, what the game does when the timer ends
 
 - **Traced in the game code:** when the timer of an opened-container entry ends, the game checks one flag on it. With
   the flag, every loot slot is marked taken and the entry is kept for good. Without it, the entry is deleted.
 - **On the map:** the grey squares (containers a loaded save lists as opened) now say which of the two each one is.
-  In the test save all 21 squares are the kind that gets deleted; its 4 flagged entries hold no place and are not drawn.
 - **Checked against saves:** in 49 saves, the 4 containers seen to turn lasting all carried the flag first.
 - **Not known:** which containers get the flag (it comes from a tag on the container object that could not be named),
   how long the timer runs, and whether a deleted entry means the loot is back.
