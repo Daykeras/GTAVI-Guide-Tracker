@@ -18,8 +18,8 @@ Last updated 2026-12-07.
 ## Open
 
 - Exact place of Gil's Kalinga .50 (given by a safe-cracking script).
-- 3 weapon variants carried by characters in story missions have no place (Roxy's W-10, Bae-Luxe's W-10,
-  Francisco's LMG 6), and the page cannot tell from a save whether their mission is already behind you.
+- Weapon variants given by an award (15): the page shows from a save whether the award was received. The
+  "mission finished without the award" case is untested, and the mission step that gives a script award is not traced.
 - 1 standout has no place on the map ('84 Karin Rebel, a gift). No standout shows an area ring.
 - 379 cosmetics are given by story-flow steps with no titled mission nearby; the conditions in front of those steps
   are not decoded. Race-completion and standout-found vehicle wraps are expected to be among them.

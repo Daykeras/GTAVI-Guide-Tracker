@@ -3,6 +3,19 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: weapon variants given by an award show whether a save missed them
+
+- **Weapon variants:** 15 variants have an award of their own that a mission, event or story step gives. Their rows
+  now say who gives it: 4 by the story flow (Roxy's W-10 and Bae-Luxe's W-10 when "Photo/Shoot" is completed, Caminos
+  Signature K17 when "Girls' Trip" is completed, Duval Signature ES9 at an untitled step) and 11 by a mission or event
+  script (for example Francisco's LMG 6 in "VCIA Takedown").
+- **With a save loaded:** each of those rows says whether the award was received, and if not, whether its mission is
+  not reached, under way, or finished without the award (which looks missed). For 3 of the 15 the page has no story
+  step to check.
+- **Limits:** tested with one save, in which 8 of the 15 awards were received and none was in the "finished without
+  the award" state, so that case is untested. For script-given awards the step of the mission that gives the award is
+  not traced, and whether a finished mission can be played again is not known.
+
 ## 2026-12-07: map fits the window, rings no longer cover dots
 
 - **Map:** at the lowest zoom the map now fits inside its box in both directions, so the southern part is visible
