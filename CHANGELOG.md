@@ -6,8 +6,9 @@ Newest first. The full trace notes stay in the research folder
 ## 2026-12-07: random cards in lockboxes, Manly Gaze placed
 
 - **Cards from containers.** The game files hold a pool of 93 Standard cards that some container layouts draw one
-  card from. The Containers tab now also shows the containers that can do this: a lockbox model (about 30% of its
-  restocks by the layout shares) and a second box model the files call "phone box 06c" (about 40%). The 93 cards are
+  card from. The Containers tab now also shows the containers that can do this: the small yellow lockboxes: the model that sits on things (about 30% of its
+  restocks by the layout shares) and the model fixed to walls (about 40%). That both are the small yellow box is a
+  player report. The 93 cards are
   marked on the Collectibles tab. An earlier reading that containers never give a card at random was wrong: it had
   missed this kind of slot. The percentages are computed from the files, not measured in the game; lockboxes that
   carry their own fixed layout are shown only if that layout has the card slot.
