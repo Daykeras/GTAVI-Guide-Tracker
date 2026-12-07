@@ -3,6 +3,26 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: card boxes from your save, nearest missing, set progress, lighter page
+
+- **Boxes that hold a card right now.** A switch on the Collectibles and Containers tabs (off to start with) marks
+  the boxes whose entry in the loaded save names a layout with a card and whose card slot is not marked as taken.
+  The save does not say which card, so it can be one you already have. That the "taken" marks follow the slot order
+  of the layout is a reading of the save data across 49 saves, not traced in code.
+- **Nearest missing.** The Collectibles tab lists the 12 nearest places still missing, measured in a straight line
+  from where the save was made, or from a spot you pick on the map. The save position is one field that changes
+  between saves and is repeated in a second section; that it is the player's position is a reading.
+- **Cards by set:** found, missing, and how many of the missing can also come from boxes. Click a set to list it.
+- **Search** on the Collectibles tab filters the lists and the map.
+- **Containers tab:** mailboxes are switched off to start with, marks that overlap are drawn as one mark with a
+  count until you zoom in, and the long table is replaced by a short one for random containers and one for fixed.
+- **Source labels:** a small grey label after a place, and at the end of a map tooltip, says where the information
+  comes from (game data, computed from game data, this save, player report, partly my reading). The label is chosen
+  from the wording of the entry, so an entry that mixes sources shows the weakest one it mentions.
+- **Page weight:** the page went from 8.0 MB to 4.7 MB (about 2.3 MB to 1.7 MB as sent compressed) by storing the
+  animal and vehicle map squares as runs. Nothing is loaded later; it is still one file.
+- Manly Gaze's dot is set a few metres beside the card it lies near, so both can be seen.
+
 ## 2026-12-07: mailboxes, the higher-chance area, containers inside buildings
 
 - **Containers inside buildings were drawn in the wrong place.** Their positions in the files are measured from the
