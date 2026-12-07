@@ -13,8 +13,8 @@ Last updated 2026-12-07.
 - **Vehicles and standouts:** parking spots and appearance chances from the level files.
 - **Weapons and variants:** 130 variants; 20 shop variants with an exact shop dot.
 - **Clothing, tattoos and other cosmetics:** 858 named unlocks from the save's unlock table, 210 award rows.
-- **Containers:** 492 containers that hold, or can draw at random, a collectible, a standout vehicle or a weapon
-  variant (454 of them are boxes that can draw one of 93 Standard cards).
+- **Containers:** 1,277 containers that hold, or can draw at random, a collectible, a standout vehicle or a weapon
+  variant (most are small yellow boxes and mailboxes that can draw one of 93 Standard cards).
 - **Magazines, books and comics:** 27 of the 27 entries placed (Manly Gaze from a player report confirmed in the game).
 - **Tracking:** from a save (read in the browser only) or by hand (browser local storage, with reset buttons).
 

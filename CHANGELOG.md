@@ -3,6 +3,19 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: mailboxes, the higher-chance area, containers inside buildings
+
+- **Containers inside buildings were drawn in the wrong place.** Their positions in the files are measured from the
+  building, not from the map, so they all piled up near the middle of the map. They are now drawn where the building
+  stands (one mark for each place a building interior is used). This moves many small yellow boxes.
+- **Mailboxes can give a card.** A mailbox is empty nine times in ten; when it has something, one layout in four holds
+  a Standard card from the same pool of 93. That is about 2.5% per restock (about 1.4% for two mailbox models). The
+  files do not say which mailbox model is the dolphin one, so all eight models that have contents are shown.
+- **The higher-chance area.** The map has 104 small marked areas of one type that give the sitting small yellow box
+  different contents, with a card half of the time. 13 boxes without a fixed layout stand inside one; their marks now
+  say 50%. Which area wins where two overlap is not traced.
+- The Containers tab now has 1,277 marks. Chances are worked out from the files, not measured in the game.
+
 ## 2026-12-07: pick one collectible, see its places and its boxes
 
 - **Collectibles tab:** click a name in a list (cards, watches, magazines and the like) and the map shows only that
