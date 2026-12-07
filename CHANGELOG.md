@@ -3,6 +3,20 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: edition flags
+
+- **New flag on rows that need an edition, pack, membership or account link:** "Ultimate Edition only", "Pre-order
+  pack only (Vintage Vice City Pack)", "GTA+ only", "Needs a linked Rockstar account". If you do not have it, do not
+  look for that entry. Flagged: 5 vehicles, 10 standouts, 4 weapons and weapon variants, 315 cosmetics and 2 rows of
+  Clothing and unlocks. The names are the game's own on-screen names; in the data the Ultimate Edition entitlement is
+  called SpecialEdition and the pre-order one PreorderPack.
+- **Where the flags come from:** the game's Compendium definition names a required entitlement for 20 entries, and
+  the story steps that give 17 awards test an entitlement before giving them. Most cosmetics that were listed as
+  "given at the very start" turn out to be Ultimate Edition content.
+- **Weapon variants:** the wording about how a variant is kept is gone. A variant counts once it is picked up.
+- **Not changed:** places, events, animals, containers and the save reading. The flags are not checked against a
+  save and were not tested in the game. A row without a flag is not proven to need none.
+
 ## 2026-12-07: places for script-set items, sources for story-flow cosmetics
 
 - **Clothing and unlocks:** 14 rows that had no place now have one. The B&G Ark Royal Quantum (Titanium & Gray) is in
