@@ -3,6 +3,16 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: opened containers, what the game does when the timer ends
+
+- **Traced in the game code:** when the timer of an opened-container entry ends, the game checks one flag on it. With
+  the flag, every loot slot is marked taken and the entry is kept for good. Without it, the entry is deleted.
+- **On the map:** the grey squares (containers a loaded save lists as opened) now say which of the two each one is.
+  In the test save all 21 squares are the kind that gets deleted; its 4 flagged entries hold no place and are not drawn.
+- **Checked against saves:** in 49 saves, the 4 containers seen to turn lasting all carried the flag first.
+- **Not known:** which containers get the flag (it comes from a tag on the container object that could not be named),
+  how long the timer runs, and whether a deleted entry means the loot is back.
+
 ## 2026-12-07: opened containers from a loaded save
 
 - **Collectibles map:** with a save loaded, containers the save lists as opened are drawn as grey squares at their
