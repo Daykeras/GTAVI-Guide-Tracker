@@ -3,6 +3,25 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: places for script-set items, sources for story-flow cosmetics
+
+- **Clothing and unlocks:** 14 rows that had no place now have one. The B&G Ark Royal Quantum (Titanium & Gray) is in
+  the safe that the event "Did you win?" robbery sets up (also drawn on the Collectibles tab at the event's start
+  points). Bancroft's Bracelet, Donnie's Cap and Raul's Sunglasses are in scenes the story opens after Island Dreams
+  Boat Charters, Swamped and VCIA Takedown. The Hollow Earth Cap is given in the Hollow Earther encounter. Sports
+  Wrap Shades (Green Flecked & Orange) are in 8 island lockboxes. Four watches the Collectibles tab already placed
+  now show their place here too. These come from linking scripts to the container layouts they put in place and from
+  the story flow; none was checked in the game.
+- **Cap, glasses and mask pick-ups without a place (11):** the text now says why. No map file places their models.
+- **Weapon variants:** Raul's CQB 556, Francisco's LMG 6, Bae-Luxe's Bat and Gil's Kalinga .50 name the mission or
+  activity whose script holds them. They still have no map place.
+- **All cosmetics:** the conditions in front of story-flow steps can now be read. Of the 379 cosmetics that showed
+  no source, 337 now show one. Most are marked as given at the very start (the award is held in all 58 saves read).
+  The wraps Dirt Track, Coal Roll, Fractured and Red LEDs are tied to race trials: any target, or the hardest
+  target, in each trial of a set of six or seven. 44 rows show the nearest mission 5 to 7 steps before the step,
+  marked as a weaker link, and a few name the phone message the step follows. 42 still have no source.
+- Not changed: events, animals, vehicles, standouts, containers, the map.
+
 ## 2026-12-07: Nearest missing tab, data loaded per tab
 
 - **Nearest missing** is now its own tab and covers what the other tabs track with a place on the map:

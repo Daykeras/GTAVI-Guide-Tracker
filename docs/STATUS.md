@@ -23,16 +23,28 @@ Last updated 2026-12-07.
 - Containers: which area's contents apply to an object without its own layout; containers put out by missions and
   events; which containers get which timer (the tag names in the game code are not recovered); none of the tab was
   checked in the game.
-- No place found for: 1 watch (B&G Ark Royal Quantum, Titanium & Gray), 2 meteorites,
-  Raul's CQB 556, the Dodo (a mission animal). Base weapons without a map place are left as they are (shop stock).
+- No place found for: 2 meteorites (their keys are in the game's lists, with no pick-up point). The Dodo is a mission
+  animal. Base weapons without a map place are left as they are (shop stock).
+- The B&G Ark Royal Quantum (Titanium & Gray) is shown at the start points of the event "Did you win?" robbery, whose
+  script sets up the safe that holds it. Which of the event's houses has the safe is not in the data read (player
+  guides name the VR gamer's house).
+- Raul's CQB 556, Francisco's LMG 6, Bae-Luxe's Bat: named by mission scripts (First Impressions and Sunset, VCIA
+  Takedown, Cooties). How the player comes to keep them is not traced.
 - Book places are map objects; whether every copy can be read is not checked.
-- Exact place of Gil's Kalinga .50 (given by a safe-cracking script).
+- Gil's Kalinga .50: its container layout is set up by the script of "Practice with the Safe"; the spot is not traced.
 - Weapon variants given by an award (15): the page shows from a save whether the award was received. The
   "mission finished without the award" case is untested, and the mission step that gives a script award is not traced.
 - 1 standout has no place on the map ('84 Karin Rebel, a gift). No standout shows an area ring.
-- 379 cosmetics are given by story-flow steps with no titled mission nearby; the conditions in front of those steps
-  are not decoded. Race-completion and standout-found vehicle wraps are expected to be among them.
-- 13 cap, glasses and mask pick-ups and a few luxury watches have no place yet.
+- Story-flow conditions are now read (4,496 of them), but most of the values they test are unnamed hashes. Of the 379
+  cosmetics that had no source, 42 still have none. Four vehicle wraps are tied to race-trial results; which venue
+  each trial set belongs to is a reading of the script's text, and the trials are not named one by one. No wrap tied
+  to finding standouts was seen in the conditions read so far.
+- "Given at the very start" (389 cosmetic rows) rests on 58 saves, the earliest of which already holds 65 awards.
+- 11 cap, glasses and mask pick-ups have no place: no map file places their models, so a script or a character
+  wearing them brings them into the world; which one is not traced. The Hollow Earth Cap is one that was traced
+  (given in the Hollow Earther encounter).
+- Scenes opened after a mission (Bancroft's Bracelet, Donnie's Cap, Raul's Sunglasses): the page shows the scene's
+  start place; whether the scene closes again is not traced.
 - 212 tracked cosmetic ids have no name in the game's catalogue and are left out.
 - Tracked collectible definitions not on the page: 35 unnamed map props (category 0cd96798), 11 named meteorites and
   one doubloon with their own award, and 6 more of two small categories.
