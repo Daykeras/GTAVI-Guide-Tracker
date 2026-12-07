@@ -35,3 +35,4 @@ The page is one self-contained HTML file: data and code are inside it; only the 
 - Browser storage keys: `gta6_tracker_manual` (hand ticks per tab), `gta6_event_guide_done` (event ticks). Do not
   rename them: visitors would lose their ticks.
 - Every change is documented in `CHANGELOG.md` in the same commit.
+- Commits carry only the repository owner as author: no co-author or assistant attribution lines.
