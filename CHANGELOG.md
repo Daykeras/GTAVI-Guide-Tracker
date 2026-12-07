@@ -3,6 +3,16 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: opened containers from a loaded save
+
+- **Collectibles map:** with a save loaded, containers the save lists as opened are drawn as grey squares at their
+  place (21 in the save used for testing). The tooltip gives the number of loot slots the save marks.
+- **What the save keeps:** most container entries have a timer and leave the save again. Entries of one kind were seen
+  to turn into lasting entries in later saves of the same playthrough; those no longer hold a place, so they are not
+  drawn (13 in the test save).
+- **Limits:** read from save data and from field names recovered from the executable; the game code that writes the
+  list is not traced. It is not known whether an entry that left the save means the loot is back. Tested with one save.
+
 ## 2026-12-07: missable notes reworded
 
 - The missable notes now state that the game has no mission replay (player report) and that a place can stay closed
