@@ -3,6 +3,28 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: Containers tab
+
+- **New tab:** map objects of the container models the game data gives contents to: 7,636 marks (safes, lockboxes,
+  deposit boxes, shipping containers, crates, hidden stashes, first-aid boxes, cash points and others), in seven
+  groups, with a filter by what a container holds.
+- **Fixed contents:** 1,832 marks carry their own layout; the page lists what that layout holds (cash, gems,
+  weapons, ammunition, health items and so on, counted from the layout's slots).
+- **Pool contents:** the other marks draw their contents again each time they restock. For those the page says what
+  the pool can give, not what is inside now. Where a model gets its contents from the area it stands in, the page
+  says so and does not work out which area applies.
+- **Cards:** the 11 cards that sit inside a container are on this tab too (filter "a collectible"), next to one
+  watch. The other cards are loose pick-ups and stay on the Collectibles tab.
+- **With a save:** a mark that matches a container the save lists as opened is dimmed and says what the save
+  records for it.
+- **Left out:** 528 objects of container models for which no contents are known (mostly golf bags, ATMs and plain
+  shipping containers), and containers put out by missions and events.
+- **Not checked:** whether each container can be reached and opened in play. Nothing on this tab was tested in the
+  game.
+- **CPD Moreland 850:** the note that one wiki calls it missable is replaced by a player report: it belongs to an
+  event and is not there before that event starts. A wrong map point for it is removed.
+- **Did not change:** the other tabs, apart from the CPD Moreland 850 row.
+
 ## 2026-12-07: opened containers, how long the save keeps them
 
 - **Traced in the game code:** each opened-container entry has a timer type of 0, 1 or 5. Type 0 has no timer and

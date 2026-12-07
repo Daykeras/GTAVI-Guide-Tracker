@@ -13,10 +13,18 @@ Last updated 2026-12-07.
 - **Vehicles and standouts:** parking spots and appearance chances from the level files.
 - **Weapons and variants:** 130 variants; 20 shop variants with an exact shop dot.
 - **Clothing, tattoos and other cosmetics:** 858 named unlocks from the save's unlock table, 210 award rows.
+- **Containers:** 7,636 map objects of container models, with fixed contents listed for 1,832 and the possible pool
+  contents for the others.
 - **Tracking:** from a save (read in the browser only) or by hand (browser local storage, with reset buttons).
 
 ## Open
 
+- Containers: which area's contents apply to an object without its own layout; containers put out by missions and
+  events; which containers get which timer (the tag names in the game code are not recovered); none of the tab was
+  checked in the game.
+- No place found for: 2 watches (Blanc Giroux 9, Crowex 1), 1 magazine, 2 meteorites, 2 weapon variants (Dumpster
+  K17 MCD, Raul's CQB 556), the Dodo (a mission animal). 30 base weapons show no map place (shop stock is not read
+  for base weapons).
 - Exact place of Gil's Kalinga .50 (given by a safe-cracking script).
 - Weapon variants given by an award (15): the page shows from a save whether the award was received. The
   "mission finished without the award" case is untested, and the mission step that gives a script award is not traced.
