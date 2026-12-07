@@ -3,6 +3,28 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: books and comics, one more watch, smaller Containers tab
+
+- **Books and comics:** the game's "Magazines, Books & Comics" list has 27 entries; the page had only the 11
+  magazines. The 12 books and 4 comics are now on the Collectibles map (449 book places, 12 comic places), and 34
+  more magazine places on store shelves. A loaded save ticks them off like the magazines.
+- **How sure:** the places are map objects from the game files. The four comics land in the same stores a player
+  guide names. Whether every copy of a book can be read was not checked. Book titles are matched from object names
+  (my matching); five books keep a plain word instead of a title.
+- **Still no place:** one magazine. By elimination it is probably Manly Gaze; the note gives a player guide's
+  description of where that one is.
+- **Crowex watch 1 (Crowex Submerge, Yellow Gold & Green):** now has a place in Balsero. A player guide says a
+  Crowex Submerge is inside the Domestobot robot; the game files put the one robot of that model in a store room
+  there. That the guide means this watch is matched by name.
+- **Still no place:** the B&G Ark Royal Quantum in Titanium & Gray. The note says what its layout holds.
+- **Containers tab:** cut down to the 34 containers that hold a collectible, a standout vehicle or a weapon variant.
+- **Weapon variants (player reports, labelled):** Turnt Nipper .38 (in a powered paraglider stuck in a tree),
+  Dumpster K17 MCD (a gift in the Dumpster lawyer event). Marabunta Grande Hobo showed two points for one weapon;
+  it now shows the event point only.
+- **Bret's Rebel:** marked as a gift with nothing to find on the map.
+- **Did not change:** events, animals, vehicles, clothing and cosmetics tabs.
+- **Not checked in the game:** any of the new places.
+
 ## 2026-12-07: Containers tab
 
 - **New tab:** map objects of the container models the game data gives contents to: 7,636 marks (safes, lockboxes,
