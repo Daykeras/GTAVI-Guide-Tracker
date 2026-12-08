@@ -3,6 +3,22 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: events settled from the save, a post-game weapon, container timer check
+
+- **Events, with a save loaded:** no more tick boxes. Scenes the save could not settle before are now read from the
+  story flow where it can: a scene whose story step is not reached yet shows as "not offered yet", and a scene whose
+  story step has finished while it is off the game's list counts as no longer offered. Scenes the save still cannot
+  settle are left out of the list, the map and the counts, and the page says how many (18 in the test save).
+  Without a save, events are still ticked by hand.
+- **Weapon variants:** Brian's 1922 now says it needs the story finished. The story flow offers the scene that puts it
+  out only after the last story mission, The End of the Road (game data). No other script the page uses is tied to
+  the end of the story. Three standouts placed by layouts (Cellerica Caddy, Truth & Justice Caracara, Axanthic
+  Transgressor) could not be linked to a story step, so whether they are post-game is not known.
+- **Limits and sources, Opened containers:** counting every model a container layout can hold, nested layouts
+  included, 49 of 51 container rows in the saves match the game timer table (crates inside shipping containers
+  explain most of the rows that did not match before).
+- **Not changed:** other tabs and the map marks. Tested in the browser with one save; not tested in the game.
+
 ## 2026-12-07: Nearest missing counts fixed spots only
 
 - **Nearest missing:** animals and vehicles now count only at fixed spots (a placed animal, a parking spot). A new

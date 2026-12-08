@@ -18,6 +18,7 @@ Last updated 2026-12-07.
   variant (most are small yellow boxes and mailboxes that can draw one of 93 Standard cards).
 - **Magazines, books and comics:** 27 of the 27 entries placed (Manly Gaze from a player report confirmed in the game).
 - **Tracking:** from a save (read in the browser only) or by hand (browser local storage, with reset buttons).
+  With a save loaded, events the save cannot settle are left out rather than ticked by hand.
 
 ## Open
 
