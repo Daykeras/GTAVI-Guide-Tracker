@@ -3,6 +3,12 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-08: DWNPLY's K17 is missable after "Headliners"
+
+- DWNPLY's K17 now shows as missable: pick it up during the chapter 4 mission "Headliners". The game data puts it out only in that mission's own layout, and the mission's script gives it only after an event on that pick-up. Not checked in the game.
+- A weapon with a written missable note and no award entry no longer gets an extra line ending in "undefined" (this affected the San4San Gorse 425).
+- Nothing else on the page changed.
+
 ## 2026-12-07: San4San Gorse 425 is missable after "Bricked Up"
 
 - **Weapon variants:** the "Missable" line for the San4San Gorse 425 now says to get it before the chapter 3 mission
