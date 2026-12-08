@@ -13,6 +13,8 @@ Newest first. The full trace notes stay in the research folder
 - **Where the flags come from:** the game's Compendium definition names a required entitlement for 20 entries, and
   the story steps that give 17 awards test an entitlement before giving them. Most cosmetics that were listed as
   "given at the very start" turn out to be Ultimate Edition content.
+- **New switch "hide edition content"** (next to "hide done"): leaves the flagged rows out of the lists, the map and
+  the counts. A flagged row the save already has stays. The choice is remembered in the browser.
 - **Weapon variants:** the wording about how a variant is kept is gone. A variant counts once it is picked up.
 - **Not changed:** places, events, animals, containers and the save reading. The flags are not checked against a
   save and were not tested in the game. A row without a flag is not proven to need none.
