@@ -21,8 +21,9 @@ Last updated 2026-12-07.
 
 ## Open
 
-- Containers: which containers get which timer (the tag names in the game code are not recovered); none of the tab
-  was checked in the game. Settled on 2026-12-07 (game data): for things the page tracks, area rules matter only for
+- Containers: which containers get which timer (the tag names in the game code are not recovered; the saves show the
+  5-day timer only after something was taken, and the keep flag only on shipping containers and crates); none of the
+  tab was checked in the game. Settled on 2026-12-07 (game data): for things the page tracks, area rules matter only for
   the small yellow box card areas and the 14 marked shipping-container spots, both applied, and no box sits in two
   areas with different card chances. The rest of the game's 69 area kinds give ordinary loot only; where most of them
   apply is still not traced. Story layouts put out only 2 small yellow boxes (Port Vice City, mission Meet the Heders),

@@ -3,6 +3,16 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: container timers: what the saves show
+
+- **Limits and sources, Opened containers:** adds what the 49 saves show. Every container row with a 5-day timer and
+  no keep flag had something taken (25 of 25: cash counters, hidden stashes, reinforced safes, small yellow wall
+  boxes). Rows with no timer were mostly containers with nothing taken (8 of 12). The keep flag was only seen on
+  shipping containers and crates. The game's container data can put tags on an object; only the first-aid box tags
+  line up with a timer (1 day).
+- **Not changed:** the page still cannot say in advance which container restocks; the names of the game's tag rules
+  are not recovered. Nothing else on the page. Not tested in the game.
+
 ## 2026-12-07: Containers tab: one missing container, area rules checked
 
 - **Fixed:** a shipping container at Wild Hog Point that holds a standout vehicle and a Wyman shell car was missing
