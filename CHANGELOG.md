@@ -3,6 +3,15 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: San4San Gorse 425, the save flag explained further
+
+- **Weapon variants:** the "Missable" line for the San4San Gorse 425 now says more. In the game data, a story step
+  that follows "Bricked Up" names this place and sets it to a state. In the 49 saves read, the place only has a row
+  after "Bricked Up" has run, and that row holds a single bit, without the bit that every other gang location row
+  has (even ones never visited); its robbery counters are 0. My reading is that the mission closes the place for
+  good. The game code that checks this at the door is not traced.
+- **Not changed:** everything else. Not tested in the game.
+
 ## 2026-12-07: San4San Gorse 425 marked missable
 
 - **Weapon variants:** the San4San Gorse 425 now has a "Missable" line. A player reports that its building in Rockridge
