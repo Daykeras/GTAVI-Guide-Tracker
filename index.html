@@ -111,7 +111,8 @@ function readSave(buf){
   return S;
 }
 const H_SCORED=joaat('hoopscored'),H_STATE=joaat('completionstate');
-let SAVE=null,TAB='coll',HIDE=true,ZOOM=1;const OFF={},SELA=new Set(),SELV=new Set(),OPEN=new Set();let WSEL=null;
+let SAVE=null,TAB='coll',HIDE=true,ZOOM=1;let NOED=false;try{NOED=localStorage.getItem('gta6_event_guide_noed')==='1'}catch(e){}
+const edOf=x=>(x.it||x.a||x.v||x.w||{}).ed;const OFF={},SELA=new Set(),SELV=new Set(),OPEN=new Set();let WSEL=null;
 // event ticks made by hand (used when no save is loaded): kept in this browser, as in the stand-alone guide
 const KEY='gta6_event_guide_done';let TICK;try{TICK=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){TICK=new Set()}
 // pass 126 (user): ticks made by hand for every other tab while no save is loaded; kept in this browser
@@ -219,7 +220,8 @@ function model(){
   const awards=(D.awards||[]).map(a=>{const k=parseInt(a.id,16)>>>0,L=!!(SAVE&&SAVE.aw&&(SAVE.aw.get(0xc0000002)||new Set()).has(k)),Jn=!!(SAVE&&SAVE.aw&&(SAVE.aw.get(0xc0000003)||new Set()).has(k));const cd=(a.keys||[]).some(q=>collDone(q)===true);return{a,L,J:Jn,cd,done:L||Jn||cd}});
   const cosm=(D.cosm||[]).map(a=>{const st=SAVE&&SAVE.unl?SAVE.unl.get(parseInt(a.id,16)>>>0):undefined;return{a,st,done:!!st}});
   if(!SAVE){places.forEach(x=>x.done=MT.coll.has(x.p[1]));items.forEach(x=>x.done=MT.it.has(String(x.it.ids[0])));weapons.forEach(x=>x.done=MT.wp.has(String(x.w.hash)));animals.forEach(x=>x.done=MT.an.has(String(x.a.id)));vehicles.forEach(x=>x.done=MT.vh.has(String(x.v.id)));awards.forEach(x=>x.done=MT.cl.has(x.a.id));cosm.forEach(x=>x.done=MT.cs.has(x.a.id))}
-  return{places,items,weapons,animals,events,vehicles,awards,cosm};
+  const ne=l=>NOED?l.filter(x=>!(edOf(x)&&!x.done)):l;
+  return{places,items:ne(items),weapons:ne(weapons),animals,events,vehicles:ne(vehicles),awards:ne(awards),cosm:ne(cosm)};
 }
 const TABS=[['coll','Collectibles and stunts'],['near','Nearest missing'],['an','Animals and fish'],['ev','Events'],['vh','Vehicles'],['it','Standouts'],['wp','Weapons'],['wv','Weapon variants'],['ct','Containers'],['cl','Clothing and unlocks'],['cs','All cosmetics'],['about','Limits and sources']];
 const PAL=['#ff5252','#ffd400','#40c4ff','#69f0ae','#e040fb','#ff9100','#ffffff','#b2ff59'];
@@ -233,7 +235,7 @@ function render(){
   const known=SAVE||false;
   $('sum').innerHTML=TABS.filter(t=>S[t[0]]).map(([k,l])=>{const [d,t]=S[k],sh=k==='ev'?(fromSave()||TICK.size>0):(known||(MT[mcat(k)]&&MT[mcat(k)].size>0));
     return `<button data-tab="${k}"><span class="small">${esc(l)}</span><b>${sh?d+' / '+t:t}</b><span class="small">${sh?(t-d)+' left':'tracked'}</span><span class="barr"><i style="width:${sh?Math.round(100*d/t):0}%"></i></span></button>`}).join('');
-  $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${k===TAB?'on':''}">${esc(l)}</button>`).join('')+`<label title="Hide what the save shows as done"><input type="checkbox" id="hide" ${HIDE?'checked':''}> hide done</label>`;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${k===TAB?'on':''}">${esc(l)}</button>`).join('')+`<label title="Hide what the save shows as done"><input type="checkbox" id="hide" ${HIDE?'checked':''}> hide done</label><label title="Leaves out rows flagged Ultimate Edition, pre-order pack, GTA+ or linked Rockstar account, and takes them out of the counts. A flagged row the save already has stays."><input type="checkbox" id="noed" ${NOED?'checked':''}> hide edition content</label>`;
   ({coll:tabColl,an:tabAn,ev:tabEv,it:tabIt,wp:tabWp,wv:tabWp,vh:tabVh,cl:tabCl,cs:tabCs,ct:tabCt,near:tabNear,about:tabAbout})[TAB]();
   drawMap();
   // manual mode: a tick box in front of every row, and reset buttons
@@ -485,7 +487,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(
     else if(tr.dataset.e){const id=tr.dataset.e;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()}
     else if(tr.dataset.w){const hsh=+tr.dataset.w;WSEL=WSEL===hsh?null:hsh;render();if(WSEL!==null){const w=D.weapons.find(x=>x.hash===hsh);focusOn(w.points.concat(w.apx?[w.apx]:[]))}}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='cnow'){CARDNOW=t.checked;render();return}if(t.id==='nearn'){NEARN=+t.value;render();return}
-  if(t.id==='hide'){HIDE=t.checked;render()}else if(t.dataset.k){if(t.checked)delete OFF[t.dataset.k];else OFF[t.dataset.k]=1;render()}
+  if(t.id==='noed'){NOED=t.checked;try{localStorage.setItem('gta6_event_guide_noed',NOED?'1':'0')}catch(e){}render()}else if(t.id==='hide'){HIDE=t.checked;render()}else if(t.dataset.k){if(t.checked)delete OFF[t.dataset.k];else OFF[t.dataset.k]=1;render()}
   else if(t.classList.contains('tick')){t.checked?TICK.add(t.dataset.id):TICK.delete(t.dataset.id);saveTicks();render()}
   else if(t.id==='csf'){CSF=t.value;render()}else if(t.id==='af'){AF=t.value;render()}else if(t.id==='vf'){VF=t.value;render()}else if(t.id==='if'){IF=t.value;render()}else if(t.id==='wf'){WF=t.value;render()}else if(t.id==='lf'){LF=+t.value;render()}else if(t.id==='em'){EM=t.value;render()}else if(t.id==='ec'){EC=t.value;render()}else if(t.id==='ea'){EA=t.value;render()}else if(t.id==='et'){ET=t.checked;render()}});
 // search boxes: re-render and keep the caret
