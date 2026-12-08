@@ -3,6 +3,23 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: more edition flags, from the game's entitlement table
+
+- **13 more rows flagged "Pre-order pack only (Vintage Vice City Pack)":** 8 clothing items, 4 hair and make-up
+  styles and 1 weapon cosmetic. Before, they only said they were given by the script that delivers the '55 Vapid
+  Stanier. The Clothing and unlocks row for the same set is flagged too. Their source now says what the game text
+  says: pack items are collected at the Ocean View Hotel.
+- **Where flags come from:** the game has a table that gives two awards for each entitlement (Ultimate Edition,
+  Vintage Vice City Pack, GTA+, linked Rockstar account). It is now read directly. It also shows that a second award
+  that unlocks the same Ultimate Edition items belongs to that edition; the saves show it arrives later in the story,
+  but the exact step is not traced.
+- **Ultimate Edition rows:** the source now repeats the game text that the outfits are at the wardrobe in your
+  safehouse and the hairstyles and tattoos at salons.
+- **One row is not "only":** a Muted Green skirt is Ultimate Edition content but is also given by a story step at
+  Ocean Beach. It is marked "Ultimate Edition, or another source", and the hide switch keeps it.
+- **Not changed:** places, events, animals, vehicles, weapons, containers and the save reading. The flags are not
+  checked against a save's entitlements and were not tested in the game.
+
 ## 2026-12-07: edition flags
 
 - **New flag on rows that need an edition, pack, membership or account link:** "Ultimate Edition only", "Pre-order

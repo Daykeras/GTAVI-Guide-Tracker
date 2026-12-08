@@ -37,18 +37,20 @@ Last updated 2026-12-07.
   "mission finished without the award" case is untested, and the mission step that gives a script award is not traced.
 - 1 standout has no place on the map ('84 Karin Rebel, a gift). No standout shows an area ring.
 - Edition flags: rows marked "Ultimate Edition only", "Pre-order pack only (Vintage Vice City Pack)", "GTA+ only" or
-  "Needs a linked Rockstar account" come from game data (the Compendium definition's required entitlement, or the
-  entitlement test on the story step that gives the award). Flagged now: 5 vehicles, 10 standouts, 4 weapons and
-  weapon variants, 315 cosmetics, 2 clothing rows. The flag is not checked against a save, and rows without a flag
-  are not proven to be free of one. 308 of the flagged cosmetics are also on the list of a second award whose giver
-  is not found; the two awards unlock the same list.
+  "Needs a linked Rockstar account" come from game data: the game's entitlement table (two awards for each of the four
+  entitlements), the Compendium definition's required entitlement, and the entitlement test on the story step that
+  gives an award. Flagged now: 5 vehicles, 10 standouts, 4 weapons and weapon variants, 328 cosmetics, 3 clothing
+  rows. 1 cosmetic is also given by a story step that needs no edition; it is marked "or another source" and the
+  hide switch keeps it. The flags are not checked against a save's entitlements, and rows without a flag are not
+  proven to be free of one.
 - Story-flow conditions: the kinds of test are now named (entitlement, character, collectible, item, award, content
   status, progress count, story tag). Story tags are stored as hashes of their names; about 100 names are recovered,
   the rest are not. The race-trial tags are proven to end in bronze, silver and gold; the trial names in front of
   them are not recovered, so which venue each trial set belongs to is still a reading of the script's text. Area
   names in conditions and one group of 22 values are still unnamed. 2 cosmetics have a story-flow source with no
   titled mission near it. No wrap tied to finding standouts was seen in the conditions read so far.
-- "Given at the very start" (389 cosmetic rows) rests on 58 saves, the earliest of which already holds 65 awards.
+- "Given at the very start": 77 cosmetic rows (72 vehicle cosmetics, 5 clothing) that need no edition rest on 58 saves,
+  the earliest of which already holds 65 awards. The other 312 rows that were listed this way are edition content.
 - 11 cap, glasses and mask pick-ups have no place: no map file places their models, so a script or a character
   wearing them brings them into the world; which one is not traced. The Hollow Earth Cap is one that was traced
   (given in the Hollow Earther encounter).
