@@ -3,6 +3,17 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: container timers from the game's timer table
+
+- **Limits and sources, Opened containers:** the timer rule now comes from the game data instead of the save pattern.
+  The game loads a table that gives days per model, and a container row takes the days of what was taken from it (or
+  of the container itself): cash, jewellery, watches, wallets and crates 5 days; ATMs, first-aid items, pills,
+  ammunition boxes, armour and cigarettes 1 day; trading cards, drug packs and most container models no timer. The
+  table's group names were recovered from their hashes. Checked against 49 saves: 41 of 48 container rows match; the 7
+  others (shipping containers and one phone box) are not explained.
+- **Not changed:** the keep flag's tag name is still not recovered; the map marks and lists are the same. Not tested in
+  the game.
+
 ## 2026-12-07: container timers: what the saves show
 
 - **Limits and sources, Opened containers:** adds what the 49 saves show. Every container row with a 5-day timer and

@@ -21,9 +21,10 @@ Last updated 2026-12-07.
 
 ## Open
 
-- Containers: which containers get which timer (the tag names in the game code are not recovered; the saves show the
-  5-day timer only after something was taken, and the keep flag only on shipping containers and crates); none of the
-  tab was checked in the game. Settled on 2026-12-07 (game data): for things the page tracks, area rules matter only for
+- Containers: the timer now comes from the game's timer table (days per model of what was taken: cash, jewellery and
+  crates 5 days; ammunition, health items and ATMs 1 day; cards and most container models no timer). 41 of 48 container
+  rows in the saves match it; 7 (shipping containers, one phone box) are not explained. The keep flag's tag name is not
+  recovered. None of the tab was checked in the game. Settled on 2026-12-07 (game data): for things the page tracks, area rules matter only for
   the small yellow box card areas and the 14 marked shipping-container spots, both applied, and no box sits in two
   areas with different card chances. The rest of the game's 69 area kinds give ordinary loot only; where most of them
   apply is still not traced. Story layouts put out only 2 small yellow boxes (Port Vice City, mission Meet the Heders),
