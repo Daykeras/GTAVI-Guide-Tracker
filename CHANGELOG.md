@@ -3,6 +3,19 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: race trials named
+
+- **Four vehicle wraps tied to race trials** (Dirt Track, Coal Roll, Fractured, Red LEDs) now name the trials. The
+  game text next to each trial's result flags gives its name and venue. Dirt Track and Coal Roll come from the six
+  Thrillbilly Mud Club trials (Drag, Hill Climb, Dirt Track, Air Time Stunt Run, Oval, Swamp Run). Fractured and Red
+  LEDs come from the seven trials elsewhere: Raceway Trial at Ambrosia, Dragway and Raceway Trial at Gellhorn
+  Raceway, Speedway Trial and BMX Stunt Run in Hamlet, Cycling Trial on Mount Kalaga, Motocross Stunt Run at Waning
+  Sands. The hardest target is now called gold and the easiest bronze, as the result flags are named.
+- **Correction:** these rows said before that the seven trials were at Gellhorn Raceway. That was a weak reading and
+  was wrong; only two of them are there. The map now shows the start places of the seven trials instead of the
+  Keep It PG Races start.
+- **Not changed:** everything else on the page. Not tested in the game.
+
 ## 2026-12-07: more edition flags, from the game's entitlement table
 
 - **13 more rows flagged "Pre-order pack only (Vintage Vice City Pack)":** 8 clothing items, 4 hair and make-up

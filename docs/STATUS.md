@@ -45,8 +45,8 @@ Last updated 2026-12-07.
   proven to be free of one.
 - Story-flow conditions: the kinds of test are now named (entitlement, character, collectible, item, award, content
   status, progress count, story tag). Story tags are stored as hashes of their names; about 100 names are recovered,
-  the rest are not. The race-trial tags are proven to end in bronze, silver and gold; the trial names in front of
-  them are not recovered, so which venue each trial set belongs to is still a reading of the script's text. Area
+  the rest are not. The 13 race trials are named from the game text next to their result flags (6 at the Thrillbilly
+  Mud Club, 7 elsewhere); their tags end in bronze, silver and gold, but the rest of each tag name is not recovered. Area
   names in conditions and one group of 22 values are still unnamed. 2 cosmetics have a story-flow source with no
   titled mission near it. No wrap tied to finding standouts was seen in the conditions read so far.
 - "Given at the very start": 77 cosmetic rows (72 vehicle cosmetics, 5 clothing) that need no edition rest on 58 saves,
