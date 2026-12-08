@@ -3,6 +3,15 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: San4San Gorse 425 is missable after "Bricked Up"
+
+- **Weapon variants:** the "Missable" line for the San4San Gorse 425 now says to get it before the chapter 3 mission
+  "Bricked Up". The building is the San4San gang operation "Parlor Apartments". The game data has a second, boarded-up
+  model of the building, and the map setups that show it leave the doors locked. In the save, only after "Bricked Up"
+  is there a record for this operation, and its cooldown is set to never end. No later story step was found that opens
+  it again. The earlier "fourth object group not found" is gone: it is two beer packs in the lobby.
+- **Not changed:** everything else. Not tested in the game.
+
 ## 2026-12-07: San4San Gorse 425, correction
 
 - **Weapon variants:** the previous entry was wrong about the closed map state of the San4San building. Its object
