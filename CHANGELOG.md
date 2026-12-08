@@ -3,6 +3,15 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: San4San Gorse 425 marked missable
+
+- **Weapon variants:** the San4San Gorse 425 now has a "Missable" line. A player reports that its building in Rockridge
+  is bricked up after the chapter 3 mission "Bricked Up". The game data fits this report but does not prove it: the
+  mission works at the same building, the place has a state with nothing shown in the map data, and in the saves read
+  it carries a state flag no other location has. What that flag means is not traced. No other place for the shotgun
+  was found.
+- **Not changed:** everything else. Not tested in the game.
+
 ## 2026-12-07: events settled from the save, a post-game weapon, container timer check
 
 - **Events, with a save loaded:** no more tick boxes. Scenes the save could not settle before are now read from the
