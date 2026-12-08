@@ -3,6 +3,15 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: San4San Gorse 425, the boarded-up state in the map data
+
+- **Weapon variants:** the "Missable" line now names the map data behind the boarding. The game's gang-location
+  table links this building to two map states: an open one with the door settings and the robbery layer, and a
+  closed one that turns on two groups of objects at the building. In the game these are the wooden planks over the
+  doors (player report). The table names that boarded setting as the last stage of this place; most gang locations
+  share it. The game code that reads the save bit was not found, so "for good" is still my reading.
+- **Not changed:** everything else. Not tested in the game.
+
 ## 2026-12-07: San4San Gorse 425, the save flag explained further
 
 - **Weapon variants:** the "Missable" line for the San4San Gorse 425 now says more. In the game data, a story step
