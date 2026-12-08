@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-08: Little Friend W-10 conditions, motel scene names, time filter
+
+- Little Friend W-10: the page now says how to get it. First do "Sidewalk Shooting (Ocean Beach)" at the Jet Rocket motel, which can only begin between 12:00 and 14:00 game time. The game then offers "Motel Crime Scene (Ocean Beach)", and that scene puts the gun out (game data: story flow and the scene's layout). No door lock was found in the data, and this was not checked in the game.
+- The two motel scenes were listed as "Sidewalk Shooting Crime Scene (Ocean Beach), 1 of 2" and "2 of 2", in the wrong order. They are now "Sidewalk Shooting (Ocean Beach)" and "Motel Crime Scene (Ocean Beach)", and each description says which comes first.
+- "Time-limited only" on the Events tab left out scenes whose hour window comes from the game's scene table (21 scenes, the shooting among them). Those scenes now show their hours in the list and the detail, and the filter keeps them.
+- Nothing else on the page changed.
+
 ## 2026-12-08: DWNPLY's K17 is missable after "Headliners"
 
 - DWNPLY's K17 now shows as missable: pick it up during the chapter 4 mission "Headliners". The game data puts it out only in that mission's own layout, and the mission's script gives it only after an event on that pick-up. Not checked in the game.
