@@ -5,8 +5,9 @@ Last updated 2026-12-07.
 ## Done
 
 - **Collectibles and stunts:** 19 kinds placed on the map, among them 15 named sea treasures and 15 Wyman shell cars. All 480 collectible cards (18 sets) have a place.
-- **Animals and fish:** the Compendium lists, placed from spawn points and population zones (222 of 245 placed at the
-  last count).
+- **Animals and fish:** the Compendium lists, placed from spawn points, population zones and event layouts: 254 of the
+  255 rows have a place or an event (counted 2026-12-07; the old figure of 222 of 245 was out of date). The Dodo is
+  given in its mission.
 - **Events:** 393 events and scenes from the game's content table, with places, characters, dependencies and whether a
   loaded save still offers them. 163 rows have no state the page can read from a save; they are still game content,
   not player reports.
@@ -25,14 +26,19 @@ Last updated 2026-12-07.
   checked in the game.
 - No place found for: 2 meteorites (their keys are in the game's lists, with no pick-up point). The Dodo is a mission
   animal. Base weapons without a map place are left as they are (shop stock).
-- The B&G Ark Royal Quantum (Titanium & Gray) is shown at the start points of the event "Did you win?" robbery, whose
-  script sets up the safe that holds it. Which of the event's houses has the safe is not in the data read (player
-  guides name the VR gamer's house).
-- Raul's CQB 556, Francisco's LMG 6, Bae-Luxe's Bat: named by mission scripts (First Impressions and Sunset, VCIA
-  Takedown, Cooties). A variant counts as seen and owned once it is picked up (player report); the pick-up moment
-  in each mission is not placed on the map.
+- The B&G Ark Royal Quantum (Titanium & Gray): each of the six versions of the event "Did you win?" robbery puts the
+  safe in the house at its start place, and the event's script fills it with the watch (game data). The page shows
+  the six safe spots. Not checked in the game.
+- 8 weapon variants are shown at the start place of the mission or activity whose script names them (Raul's CQB 556,
+  Francisco's LMG 6, Bae-Luxe's Bat and W-10, Roxy's W-10, Killtelligence SM-69, Mister Mangrove Laird 350, Gil's
+  Kalinga .50). The pick-up moment inside each mission is not placed. 3 variants still have no place.
 - Book places are map objects; whether every copy can be read is not checked.
-- Gil's Kalinga .50: its container layout is set up by the script of "Practice with the Safe"; the spot is not traced.
+- Gil's Kalinga .50: the script of "Practice with the Safe" fills its practice safe with one of two layouts; one holds
+  the gun, the other cash. Which one you get is not traced.
+- Clothing rows that are a second award for the same item: 9 rows with no place of their own list the same item ids
+  as an award that has a place (car trunks, the carcass buyer, the yard sales, a lockbox, a watch pick-up). They now
+  show that place, marked as my reading. If you get the item there, the save may record the other award, so the tick
+  on these rows can stay empty.
 - Weapon variants given by an award (15): the page shows from a save whether the award was received. The
   "mission finished without the award" case is untested, and the mission step that gives a script award is not traced.
 - 1 standout has no place on the map ('84 Karin Rebel, a gift). No standout shows an area ring.
@@ -52,8 +58,9 @@ Last updated 2026-12-07.
 - "Given at the very start": 77 cosmetic rows (72 vehicle cosmetics, 5 clothing) that need no edition rest on 58 saves,
   the earliest of which already holds 65 awards. The other 312 rows that were listed this way are edition content.
 - 11 cap, glasses and mask pick-ups have no place: no map file places their models, so a script or a character
-  wearing them brings them into the world; which one is not traced. The Hollow Earth Cap is one that was traced
-  (given in the Hollow Earther encounter).
+  wearing them brings them into the world; which one is not traced. Searched again on 2026-12-07 (pick-up keys, award
+  ids and item ids in every unpacked game file and in the script code): nothing new. The Hollow Earth Cap is one that
+  was traced (given in the Hollow Earther encounter).
 - Scenes opened after a mission (Bancroft's Bracelet, Donnie's Cap, Raul's Sunglasses): the page shows the scene's
   start place; whether the scene closes again is not traced.
 - 212 tracked cosmetic ids have no name in the game's catalogue and are left out.

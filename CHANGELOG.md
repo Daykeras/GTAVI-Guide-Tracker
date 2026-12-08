@@ -3,6 +3,24 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: more places for weapon variants, clothing and the Ark Royal watch
+
+- **B&G Ark Royal Quantum (Titanium & Gray):** the map now shows six safe spots, one in the house at each start place
+  of the event "Did you win?" robbery. Game data: each of the event's six versions places the safe there, and the
+  event's script fills it with the watch. Before, the dots were the event's start points and the page said which
+  house had the safe was not known.
+- **Weapon variants:** 8 variants now show the start place of the mission or activity whose script names them (Raul's
+  CQB 556, Francisco's LMG 6, Bae-Luxe's Bat and W-10, Roxy's W-10, Killtelligence SM-69, Mister Mangrove Laird 350,
+  and Gil's Kalinga .50 at Practice with the Safe). The Limits tab counts them on their own. 3 variants still have
+  no place.
+- **Clothing and unlocks:** 9 rows with no place of their own list the same item ids as another award that has one
+  (car trunks, the carcass buyer, the yard sales, a lockbox, a watch pick-up). They now show that place, marked as my
+  reading. The tick on such a row may stay empty if the save records the other award.
+- **Hawaiian Shirt (Teal Cow Print):** its source now names the Key Lento and Port Gellhorn yard sales, whose script
+  holds its award id. Its map dots were already there.
+- **Not changed:** the 11 cap, glasses and mask pick-ups still have no place (searched again, nothing new); the
+  meteorites and other untracked map props are not added. Not tested in the game.
+
 ## 2026-12-07: race trials named
 
 - **Four vehicle wraps tied to race trials** (Dirt Track, Coal Roll, Fractured, Red LEDs) now name the trials. The
