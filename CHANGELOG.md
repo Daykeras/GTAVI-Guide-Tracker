@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: Nearest missing counts fixed spots only
+
+- **Nearest missing:** animals and vehicles now count only at fixed spots (a placed animal, a parking spot). A new
+  tick, "include area spawns", adds the map squares where an animal or vehicle can turn up anywhere; it is off at the
+  start and the browser remembers the choice. Things with only area spawns drop out of the list while it is off.
+- **Not changed:** the other kinds (collectibles, events, standouts, weapons, clothing) and the Animals and Vehicles
+  tabs. Tested in the browser by picking a spot, with the tick off and on.
+
 ## 2026-12-07: container timers from the game's timer table
 
 - **Limits and sources, Opened containers:** the timer rule now comes from the game data instead of the save pattern.

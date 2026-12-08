@@ -112,6 +112,7 @@ function readSave(buf){
 }
 const H_SCORED=joaat('hoopscored'),H_STATE=joaat('completionstate');
 let SAVE=null,TAB='coll',HIDE=true,ZOOM=1;let NOED=false;try{NOED=localStorage.getItem('gta6_event_guide_noed')==='1'}catch(e){}
+let NEARAREA=false;try{NEARAREA=localStorage.getItem('gta6_event_guide_nearareas')==='1'}catch(e){}  // Nearest missing: animal and vehicle area squares only when ticked
 const edOf=x=>{const o=x.it||x.a||x.v||x.w||{};return o.edAlt?'':o.ed};const OFF={},SELA=new Set(),SELV=new Set(),OPEN=new Set();let WSEL=null;
 // event ticks made by hand (used when no save is loaded): kept in this browser, as in the stand-alone guide
 const KEY='gta6_event_guide_done';let TICK;try{TICK=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){TICK=new Set()}
@@ -400,14 +401,15 @@ function nearAll(hp){const o=[],add=(cat,name,pts)=>{let b=null,bd=1e18;for(cons
   if(!OFF.Nev)for(const x of M.events)if(!x.done&&!x.missed&&!x.e.noTrack)add('ev',x.e.name,x.e.pts||[]);
   if(!OFF.Nit)for(const x of M.items)if(!x.done)add('it',x.it.what,x.it.pts.length?x.it.pts:x.it.apx?[x.it.apx]:[]);
   if(!OFF.Nwp)for(const x of M.weapons)if(!x.done)add(isV(x)?'wv':'wp',x.w.label,x.w.points.length?x.w.points:x.w.apx?[x.w.apx]:[]);
-  if(!OFF.Nan)for(const x of M.animals)if(!x.done)add('an',x.a.label,cells(x.a.cells,D.cell).concat(x.a.lay||[]));
-  if(!OFF.Nvh)for(const x of M.vehicles)if(!x.done){const l=[];for(let j=0;j<x.v.lots.length;j+=4)l.push([x.v.lots[j],x.v.lots[j+1]]);add('vh',x.v.label,cells(x.v.cells,D.vcell).concat(l))}
+  if(!OFF.Nan)for(const x of M.animals)if(!x.done)add('an',x.a.label,(NEARAREA?cells(x.a.cells,D.cell):[]).concat(x.a.lay||[]));
+  if(!OFF.Nvh)for(const x of M.vehicles)if(!x.done){const l=[];for(let j=0;j<x.v.lots.length;j+=4)l.push([x.v.lots[j],x.v.lots[j+1]]);add('vh',x.v.label,(NEARAREA?cells(x.v.cells,D.vcell):[]).concat(l))}
   if(!OFF.Ncl)for(const x of M.awards)if(!x.done)add('cl',x.a.names?x.a.names[0]:x.a.name,clPts(x.a));
   return o.sort((a,b)=>a.d-b.d)}
 function tabNear(){const hp=herePos(),okA=need('an'),okV=need('vh'),tn=Object.fromEntries(TABS);
-  let h=`<p class="small">The nearest things still missing, from every tab that has places on the map: collectibles, events, animals and fish, vehicles, standouts, weapons and variants, clothing. Distance is a straight line; roads and water are not taken into account. For an animal or a vehicle the place is the nearest map square where it can turn up, not a fixed spot. An event counts as missing while it is open in the save. ${SAVE?'':'Without a save, "missing" means not ticked by hand.'}</p>
+  let h=`<p class="small">The nearest things still missing, from every tab that has places on the map: collectibles, events, animals and fish, vehicles, standouts, weapons and variants, clothing. Distance is a straight line; roads and water are not taken into account. Animals and vehicles count only at fixed spots (a placed animal, a parking spot) unless you tick "include area spawns": then the nearest map square where one can turn up counts too, which is not a fixed spot. An event counts as missing while it is open in the save. ${SAVE?'':'Without a save, "missing" means not ticked by hand.'}</p>
   <div class="tools"><label>How many: <input type="range" id="nearn" min="1" max="20" step="1" value="${NEARN}" style="vertical-align:middle"> <b id="nearv">${NEARN}</b></label> <button id="hpick">${PICK?'Now click the map':'Pick a spot on the map'}</button>${HERE&&SAVE&&SAVE.here?' <button id="hsave">Back to the save\'s position</button>':''} <span class="small">Starting from ${HERE?'the spot you picked':SAVE&&SAVE.here?'where this save was made'+cfTag('my reading'):'nowhere yet'} (white cross).</span></div>
-  <div class="keys">${NCATS.map(([k,l])=>`<label><input type="checkbox" data-k="N${k}" ${OFF['N'+k]?'':'checked'}><span>${esc(l)}</span></label>`).join('')}</div>`;
+  <div class="keys">${NCATS.map(([k,l])=>`<label><input type="checkbox" data-k="N${k}" ${OFF['N'+k]?'':'checked'}><span>${esc(l)}</span></label>`).join('')}</div>
+  <div class="tools"><label><input type="checkbox" id="nareas" ${NEARAREA?'checked':''}> include area spawns (animals and vehicles that turn up anywhere in a map square)</label></div>`;
   if(!okA||!okV)h+='<p class="small">Loading the animal and vehicle map data...</p>';
   if(!hp)h+='<p>Load a save to start from where it was made, or pick a spot on the map.</p>';
   else{const L=nearAll(hp).slice(0,NEARN);M.nearShown=L;
@@ -486,7 +488,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(
     else if(tr.dataset.v){const id=+tr.dataset.v,on=!SELV.has(id);on?SELV.add(id):SELV.delete(id);render();if(on){const a=D.vehicles.find(a=>a.id===id),o=[];for(let j=0;j<a.cells.length;j+=4)o.push([(a.cells[j]+.5)*D.vcell,(a.cells[j+1]+.5)*D.vcell,D.vcell/2]);for(let j=0;j<a.lots.length;j+=4)o.push([a.lots[j],a.lots[j+1],60]);if(!o.length&&a.tz.length){const z=D.vzones[a.tz[0]];for(let k=0;k<z.p.length;k+=2)o.push([z.p[k],z.p[k+1],50])}focusOn(o)}}
     else if(tr.dataset.e){const id=tr.dataset.e;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()}
     else if(tr.dataset.w){const hsh=+tr.dataset.w;WSEL=WSEL===hsh?null:hsh;render();if(WSEL!==null){const w=D.weapons.find(x=>x.hash===hsh);focusOn(w.points.concat(w.apx?[w.apx]:[]))}}}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='cnow'){CARDNOW=t.checked;render();return}if(t.id==='nearn'){NEARN=+t.value;render();return}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cnow'){CARDNOW=t.checked;render();return}if(t.id==='nearn'){NEARN=+t.value;render();return}if(t.id==='nareas'){NEARAREA=t.checked;try{localStorage.setItem('gta6_event_guide_nearareas',NEARAREA?'1':'0')}catch(e){}render();return}
   if(t.id==='noed'){NOED=t.checked;try{localStorage.setItem('gta6_event_guide_noed',NOED?'1':'0')}catch(e){}render()}else if(t.id==='hide'){HIDE=t.checked;render()}else if(t.dataset.k){if(t.checked)delete OFF[t.dataset.k];else OFF[t.dataset.k]=1;render()}
   else if(t.classList.contains('tick')){t.checked?TICK.add(t.dataset.id):TICK.delete(t.dataset.id);saveTicks();render()}
   else if(t.id==='csf'){CSF=t.value;render()}else if(t.id==='af'){AF=t.value;render()}else if(t.id==='vf'){VF=t.value;render()}else if(t.id==='if'){IF=t.value;render()}else if(t.id==='wf'){WF=t.value;render()}else if(t.id==='lf'){LF=+t.value;render()}else if(t.id==='em'){EM=t.value;render()}else if(t.id==='ec'){EC=t.value;render()}else if(t.id==='ea'){EA=t.value;render()}else if(t.id==='et'){ET=t.checked;render()}});
