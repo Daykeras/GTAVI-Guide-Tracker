@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: San4San Gorse 425, correction
+
+- **Weapon variants:** the previous entry was wrong about the closed map state of the San4San building. Its object
+  groups are not the planks: three of them are the robbery loot in the gun room (ammo, an explosive, a Molotov, cash,
+  drugs), and the fourth was not found. The "Missable" line now says this, and that the wooden planks over the doors
+  (player report) were not found in the map data. The rest of the line is unchanged.
+- **Not changed:** everything else. Not tested in the game.
+
 ## 2026-12-07: San4San Gorse 425, the boarded-up state in the map data
 
 - **Weapon variants:** the "Missable" line now names the map data behind the boarding. The game's gang-location
