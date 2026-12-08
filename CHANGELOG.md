@@ -3,6 +3,20 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-07: Containers tab: one missing container, area rules checked
+
+- **Fixed:** a shipping container at Wild Hog Point that holds a standout vehicle and a Wyman shell car was missing
+  from the Containers tab. Two marked spots lie near it, and the empty one was picked. Now each container takes its
+  closest spot. The tab shows 1,278 containers (was 1,277).
+- **Checked (game data), now in Limits and sources:** a box's contents can depend on the area it stands in. Only two
+  kinds of area change anything the page tracks: the areas where the small yellow box draws a card half the time, and
+  the 14 marked spots for shipping containers. Both were already applied. No box stands in two areas that would give
+  it different card chances. Missions and events put out only 2 small yellow boxes (Port Vice City, in the layout of
+  the mission Meet the Heders); they are not on the map.
+- **Fixed wording:** the watch note on the Collectibles tab still said the Ark Royal dots were the event's start
+  points. They are the safe's spots.
+- **Not changed:** container timers (still not traced), meteorites. Not tested in the game.
+
 ## 2026-12-07: more places for weapon variants, clothing and the Ark Royal watch
 
 - **B&G Ark Royal Quantum (Titanium & Gray):** the map now shows six safe spots, one in the house at each start place

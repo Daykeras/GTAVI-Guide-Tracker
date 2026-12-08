@@ -21,9 +21,12 @@ Last updated 2026-12-07.
 
 ## Open
 
-- Containers: which area's contents apply to an object without its own layout; containers put out by missions and
-  events; which containers get which timer (the tag names in the game code are not recovered); none of the tab was
-  checked in the game.
+- Containers: which containers get which timer (the tag names in the game code are not recovered); none of the tab
+  was checked in the game. Settled on 2026-12-07 (game data): for things the page tracks, area rules matter only for
+  the small yellow box card areas and the 14 marked shipping-container spots, both applied, and no box sits in two
+  areas with different card chances. The rest of the game's 69 area kinds give ordinary loot only; where most of them
+  apply is still not traced. Story layouts put out only 2 small yellow boxes (Port Vice City, mission Meet the Heders),
+  not shown on the map.
 - No place found for: 2 meteorites (their keys are in the game's lists, with no pick-up point). The Dodo is a mission
   animal. Base weapons without a map place are left as they are (shop stock).
 - The B&G Ark Royal Quantum (Titanium & Gray): each of the six versions of the event "Did you win?" robbery puts the
