@@ -3,6 +3,18 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: vehicles redesign and vehicle optimizer in the guide
+
+- Tabs are grouped: Checklist, Vehicles, Wildlife, Gear and About, each with its own row of sub-tabs. The map stays beside every tab, and a Bigger map button widens it.
+- Vehicles and Standouts are now cards with the manufacturer before the name (game data: the make each vehicle definition names) and the as-found road, off-road and combined ratings.
+- Click a card to see its builds: best combined, best road and best off-road, each with and without a build kit, plus top speed and strength. Click a build to see its parts and the mod shops that carry them. Parts that do the same job sit in an expanding list. No prices are shown.
+- New Optimizer sub-tab: every rated vehicle in one sortable table (ratings, top speed, strength, storage, type). Rows link to the vehicle's card and cards link back.
+- Two Compendium standouts not rated before are now rated: Holdout Sungrazer and Brimstone Golfer. Their best builds come from a search but are not yet proven by full enumeration.
+- Seven optimizer rows shown as unnamed special versions are Compendium standouts and now carry their names: Class Act Comet, Applesauce Bobcat, Born Free Deviant, Bret's Rebel, Busted Cheater Rebel, Obsidian Sovereign and Revival Kit Car (game data: the Compendium entry names the preset).
+- Standouts without ratings say why: Alpha Bison, Enforcer Coquette and Valiant Tempesta fail the game's registration check, so they can be found but not registered; aircraft, boats, bicycles and the two Journey motorhomes are outside the optimizer.
+- Special versions with no Compendium entry are tagged "not in Compendium" and say where the game places them (my reading of layout and model-set data). Two, Mesa and PMP 700, have no place found; mission scripts were not searched.
+- Not changed: save reading, ticks, the other tabs' contents and the ratings of vehicles already rated. Not tested with a save loaded.
+
 ## 2026-12-09: version number under the title
 
 - The page now shows its version under the title, top left, and the version links to this changelog.

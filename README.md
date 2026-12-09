@@ -24,8 +24,9 @@ tab** button and there is a **Reset all tabs** button. Clearing your browser dat
 | Collectibles and stunts | 17 kinds on the map: basketball hoops, street art, scan targets, stunt jumps, base jumps, under-the-bridge flights, knife flights, flamingos, luxury watches, magazines, treasures, collectible cards, library books, doubloons, meteorites, flyers and posters |
 | Animals and fish | The Compendium animal lists, with the places and zones where each one appears |
 | Events | 393 world events and scenes, where they happen, who can start them, what they depend on, and whether the game still offers them in your save |
-| Vehicles | Registerable vehicles and where they are parked or appear, with the chance where it is not certain |
-| Standouts | Standout (special version) vehicles and where they are parked |
+| Vehicles | Registerable vehicles as cards (manufacturer, as-found ratings) with where they are parked or appear; click for the best builds, their parts and the mod shops that carry them |
+| Standouts | Standout (special version) vehicles, the same cards and builds, and why a standout has no ratings where it has none |
+| Optimizer | Every rated vehicle in one sortable table, linked to its card |
 | Weapons, Weapon variants | Weapons and 130 variants: shop, pick-up, container or story place |
 | Clothing and unlocks | 210 award rows (clothing, accessories, tattoo magazines) and what gives each one |
 | All cosmetics | 858 named cosmetic unlocks read from the save's own unlock table: clothing, tattoos, hair and make-up, weapon and vehicle cosmetics |
