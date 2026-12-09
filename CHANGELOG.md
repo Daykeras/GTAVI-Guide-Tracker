@@ -3,6 +3,12 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: weapons given by missions have no map dot
+
+- Roxy's W-10 and Bae-Luxe's W-10 go straight into your weapons when Photo/Shoot is completed (game data: the story flow gives their award at the mission's completed step). The page no longer puts a dot at the mission's start place for them.
+- The same for four more weapons whose mission script gives them directly: Killtelligence SM-69 (Veteran Hunted), Mister Mangrove Laird 350 (Advanced Skunk Apeonomics), Francisco's LMG 6 (VCIA Takedown) and Bae-Luxe's Bat (Cooties). For these the exact step in the mission was not traced.
+- Not changed: Gil's Kalinga .50 keeps its dot (it is in the practice safe you open), and Raul's CQB 556 keeps its mission dots (its scripts name it, but no give was found). Weapons with a real pick-up place are unchanged.
+
 ## 2026-12-09: page renamed GTA VI Guide Tracker
 
 - The page title, the browser tab and the README heading now say "GTA VI Guide Tracker" instead of "GTA VI Event Guide Tracker".
