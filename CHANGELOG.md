@@ -3,6 +3,11 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: Dog thief watch is not Lucia-only in the game data
+
+- Blanc Giroux watch 8 and the Dog thief event now say that Jason can do it too. Game data: the event has no character condition, and its script has the same dialogue lines for Jason as for Lucia (19 and 11 lines each, with the two other speakers). Player guides say to play as Lucia; that is kept on the page as a player report.
+- Not changed: the watch's 8 spots, the 06:00-19:00 start window and the on-your-own rule.
+
 ## 2026-12-09: map colours and the Dog thief watch
 
 - Map ground colours now follow the game's pause map (from player photos): ordinary land is light green (it was pale grey, so parks and lawns looked grey), beaches are sand (they were green), and forest green, deep green and olive patches are told apart. City ground and water are unchanged.
