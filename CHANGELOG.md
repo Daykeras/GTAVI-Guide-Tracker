@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: map colours and the Dog thief watch
+
+- Map ground colours now follow the game's pause map (from player photos): ordinary land is light green (it was pale grey, so parks and lawns looked grey), beaches are sand (they were green), and forest green, deep green and olive patches are told apart. City ground and water are unchanged.
+- Buildings: plain buildings are light blue-grey and buildings marked by the game as ones you can enter or use are a darker blue, as on the pause map.
+- Blanc Giroux watch 8 (B&G Ark Royal Ashore Chrono, Platinum & White) comes with the random event Dog thief: the dog leads you to it. The event's script names the watch, and each of the event's start spots has its own watch spot nearby, so the watch now shows 8 possible spots instead of one. Game data: the event starts 06:00-19:00, playing Jason or Lucia on your own. Player guides say to play as Lucia; no Lucia-only condition was found in the game data.
+- Map files now carry a version stamp so browsers load the new colours instead of an old cached copy.
+- Not changed: other collectibles, events and tabs.
+
 ## 2026-12-09: weapons given by missions have no map dot
 
 - Roxy's W-10 and Bae-Luxe's W-10 go straight into your weapons when Photo/Shoot is completed (game data: the story flow gives their award at the mission's completed step). The page no longer puts a dot at the mission's start place for them.
