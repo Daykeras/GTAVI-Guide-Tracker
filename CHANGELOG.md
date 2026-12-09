@@ -3,6 +3,12 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: version number under the title
+
+- The page now shows its version under the title, top left, and the version links to this changelog.
+- Versions are the date plus the update number for that day: 2026.12.09.5 is the fifth update on 9 Dec 2026. Earlier updates keep their dated entries below without a number.
+- Nothing else on the page changed.
+
 ## 2026-12-09: Dog thief watch is not Lucia-only in the game data
 
 - Blanc Giroux watch 8 and the Dog thief event now say that Jason can do it too. Game data: the event has no character condition, and its script has the same dialogue lines for Jason as for Lucia (19 and 11 lines each, with the two other speakers). Player guides say to play as Lucia; that is kept on the page as a player report.
