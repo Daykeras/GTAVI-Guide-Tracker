@@ -1,4 +1,4 @@
-﻿# GTA VI Event Guide Tracker
+﻿# GTA VI Guide Tracker
 
 A single web page that shows what Grand Theft Auto VI keeps track of, where each thing is on the map, and what you
 still have left to do. It works from your save file, or by ticking things off by hand.

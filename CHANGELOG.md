@@ -3,6 +3,11 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: page renamed GTA VI Guide Tracker
+
+- The page title, the browser tab and the README heading now say "GTA VI Guide Tracker" instead of "GTA VI Event Guide Tracker".
+- Nothing else on the page changed.
+
 ## 2026-12-08: Little Friend W-10 conditions, motel scene names, time filter
 
 - Little Friend W-10: the page now says how to get it. First do "Sidewalk Shooting (Ocean Beach)" at the Jet Rocket motel, which can only begin between 12:00 and 14:00 game time. The game then offers "Motel Crime Scene (Ocean Beach)", and that scene puts the gun out (game data: story flow and the scene's layout). No door lock was found in the data, and this was not checked in the game.
