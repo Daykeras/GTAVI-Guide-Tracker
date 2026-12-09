@@ -6,7 +6,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe6;--mut:#a3a29b;--line:#34342f;--card:#1f1f1c;--acc:#5fd0a5;--warn:#e0a84a;--chip:#2a2a26}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,sans-serif}
 a{color:var(--acc)}h1{margin:0;font-size:20px}h3{font-size:14px;margin:12px 0 4px}.mut,.kv{color:var(--mut)}.small{font-size:12px;color:var(--mut)}
-.ttl{display:flex;flex-direction:column;gap:2px}.ttl .ver{font-size:12px;color:var(--mut);text-decoration:none}.ttl .ver:hover{text-decoration:underline}
+.ttl{display:flex;flex-direction:column;gap:2px}.ttl .ver{font-size:12px;color:var(--mut);text-decoration:none}.ttl .ver:hover{text-decoration:underline}.ttl .vrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ttl .vchk{font-size:11px;padding:1px 7px;cursor:pointer}.ttl .vchkm{font-size:11px;color:var(--mut)}
 header{padding:12px 18px 6px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 #drop{padding:7px 12px;border:2px dashed var(--line);border-radius:8px;background:var(--card);display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;min-width:320px}
 #drop.over{border-color:var(--acc)}#st{color:var(--mut)}
@@ -64,7 +64,7 @@ details.panel li{margin:3px 0}code{font:12px ui-monospace,Consolas,monospace;col
 #picbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;cursor:zoom-out}
 #picbox img{width:min(92vw,768px);height:auto;border-radius:6px;image-rendering:auto}
 </style></head><body>
-<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.6</a></div>
+<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.7</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
 <div id="drop"><b>Load a save</b><input type="file" id="file"><span id="st">No save loaded: the page lists everything it tracks and where it is. Load a decrypted save (a file that starts with JSAV, such as a Save Garage download) to tick off what is done, or tick things by hand: your ticks are kept in this browser.</span></div></header>
 <div id="sum"></div>
 <div id="tabs"></div>
@@ -82,7 +82,19 @@ const PART={},PARTW={};let READY=false;
 window.__part=(n,o)=>{PART[n]=o;if(n==='an')for(const a of D.animals)a.cells=o.c[a.id]?(o.raw[a.id]?o.c[a.id]:unCg(o.c[a.id])):[];
   if(n==='vh'){D.vzones=o.z;for(const v of D.vehicles){const e=o.v[v.id];if(e){v.cells=e.raw?e.c:unCg(e.c);v.tz=e.tz||[]}}}
   if(n==='map'&&window.__mapReady)window.__mapReady(o);else if(READY&&n!=='map')render()};
-function need(n){if(PART[n])return true;if(!PARTW[n]){PARTW[n]=1;const s=document.createElement('script');s.src='data/'+n+'.js';s.onerror=()=>{PARTW[n]=0;const m=document.getElementById('mapn');if(m)m.textContent='Could not load data/'+n+'.js: keep the data folder next to this page.'};document.head.appendChild(s)}return false}
+const PAGEV='2026.12.09.7';
+function cmpV(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+async function checkUpdate(){const m=document.getElementById('vchkm');
+  if(location.protocol==='file:'){m.textContent='This is an offline copy: download the repository again to get a newer version.';return}
+  m.textContent='Checking...';
+  try{const r=await fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+    const v=((await r.text()).match(/class="ver"[^>]*>v([0-9.]+)</)||[])[1];
+    if(!v){m.textContent='Could not read the published version.';return}
+    if(cmpV(v,PAGEV)>0){m.textContent='Version '+v+' found: loading it...';const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+    else m.textContent='You have the latest version (v'+PAGEV+').'}
+  catch(e){m.textContent='Could not check for an update: '+e.message}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#vchk'))checkUpdate()});
+function need(n){if(PART[n])return true;if(!PARTW[n]){PARTW[n]=1;const s=document.createElement('script');s.src='data/'+n+'.js?v='+PAGEV;s.onerror=()=>{PARTW[n]=0;const m=document.getElementById('mapn');if(m)m.textContent='Could not load data/'+n+'.js: keep the data folder next to this page.'};document.head.appendChild(s)}return false}
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,a,b)=>'<a href="'+b+'" target="_blank" rel="noopener">'+a+'</a>');
 function joaat(s){let h=0;for(const c of new TextEncoder().encode(s.toLowerCase())){h=(h+c)>>>0;h=(h+(h<<10))>>>0;h=(h^(h>>>6))>>>0}h=(h+(h<<3))>>>0;h=(h^(h>>>11))>>>0;h=(h+(h<<15))>>>0;return h>>>0}

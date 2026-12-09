@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: update check, and two standouts proven
+
+- A Check for update button sits next to the version. It reads the published page, and when that is newer it loads the new version fresh instead of from the browser's cache. On an offline copy it says to download the repository again.
+- Data files now load with the page version in their address, so a new version does not mix with data the browser kept from an older one.
+- Holdout Sungrazer (148,480 builds) and Brimstone Golfer (36 builds) are now proven by full enumeration: every build rated, and the builds shown equal the proven maxima. Their most-strength builds are not proven, as on the other vehicles.
+- Nothing else changed. The update check was tested locally against a simulated newer version, not yet on the live site.
+
 ## 2026-12-09: vehicles redesign and vehicle optimizer in the guide
 
 - Tabs are grouped: Checklist, Vehicles, Wildlife, Gear and About, each with its own row of sub-tabs. The map stays beside every tab, and a Bigger map button widens it.
