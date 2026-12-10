@@ -3,6 +3,11 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: event clothing in unique things
+
+- On the Events tab, an event's "Unique things in it" now names the clothing it gives (game data: the award table, or the unlock table where the event gives no award). 13 events gained an entry, among them the Dodos Rising Cap for the polar bear freeway protest and the Sahara Mirage Cap for Sahara delivery (porch pirate). Circles of Hell House already named its top, so it is not listed twice.
+- Nothing else changed: filters, save checks, ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: missed on this save lists only missed events
 
 - With a save loaded, the Events filter "missed on this save" now lists only events the save has finished or closed while something only that event gives is still missing (the same rule as the "finished without it: needs a reset" tag). Before, it also listed events not done yet; those belong under "spawns something tracked".
