@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: finger control on the map
+
+- On touch screens the map now handles fingers itself: one finger drags the map, and a pinch zooms on the point between your fingers and moves with them. A tap still selects a mark.
+- On narrow screens the zoomed map scrolls inside its box instead of making the box wider than the screen.
+- Checked with simulated touches on a phone-sized screen, not on a real phone. When zoomed fully out the whole map has to fit the box, so the point under your fingers can shift there.
+- Not changed: the data, builds, ratings, speeds and save checks. The mouse wheel and mouse drag work as before.
+
 ## 2026-12-10: cars on transporters, trailers and flatbeds
 
 - Each vehicle's map now marks every parked carrier that can be holding it, as yellow diamonds: car transporters parked on their own, transporters hitched behind parked pickups and SUVs, Benson and Tipper flatbeds wearing a matching livery, motorbike trailers and boat trailers. Hover a mark for the chance it is carrying that vehicle and how many it picks from (game data).

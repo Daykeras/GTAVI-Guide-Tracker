@@ -20,7 +20,7 @@ header{padding:12px 18px 6px;display:flex;flex-wrap:wrap;gap:8px 18px;align-item
 #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,44vw);gap:0}
 #pane{padding:10px 18px 60px;min-width:0}
 #mapcol{position:sticky;top:41px;height:calc(100vh - 41px);padding:8px 12px 8px 0;display:flex;flex-direction:column;gap:6px}
-#box{flex:1;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:#174a7c;cursor:grab;min-height:240px}
+#mapcol{min-width:0}#box{min-width:0;flex:1;overflow:auto;touch-action:none;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:#174a7c;cursor:grab;min-height:240px}
 #map{position:relative;aspect-ratio:1927/2612;margin:0 auto}#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}#map canvas{position:sticky;top:0;left:0;display:block}
 #map .apx{pointer-events:none;fill:#ffd400;fill-opacity:.08;stroke:#ffd400;stroke-width:2.5;stroke-dasharray:7 5}tr.grp th{text-align:left;padding-top:16px;font-size:1.05em;border-bottom:2px solid var(--line)}td.no{color:var(--mut,#888);text-align:right;width:2.2em}
 #map circle,#map rect,#map path{vector-effect:non-scaling-stroke;stroke:#000;stroke-width:1}#map .zone{fill:#fff;fill-opacity:.2;stroke:#fff}#map .zone.hi{fill:#ffd400;fill-opacity:.55;stroke:#000;stroke-width:2}#map .wp{stroke:#fff}.evl{margin-top:3px;font-size:.92em}
@@ -68,7 +68,7 @@ details.panel li{margin:3px 0}code{font:12px ui-monospace,Consolas,monospace;col
 #picbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;cursor:zoom-out}
 #picbox img{width:min(92vw,768px);height:auto;border-radius:6px;image-rendering:auto}
 </style></head><body>
-<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.10.3</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
+<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.10.4</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
 <div id="drop"><b>Load a save</b><input type="file" id="file"><span id="st">No save loaded: the page lists everything it tracks and where it is. Load a decrypted save (a file that starts with JSAV, such as a Save Garage download) to tick off what is done, or tick things by hand: your ticks are kept in this browser.</span></div></header>
 <div id="sum"></div>
 <div id="tabs"></div>
@@ -86,7 +86,7 @@ const PART={},PARTW={};let READY=false;
 window.__part=(n,o)=>{PART[n]=o;if(n==='an')for(const a of D.animals)a.cells=o.c[a.id]?(o.raw[a.id]?o.c[a.id]:unCg(o.c[a.id])):[];
   if(n==='vh'){D.vzones=o.z;for(const v of D.vehicles){const e=o.v[v.id];if(e){v.cells=e.raw?e.c:unCg(e.c);v.tz=e.tz||[]}}}
   if(n==='map'&&window.__mapReady)window.__mapReady(o);else if(READY&&n!=='map')render()};
-const PAGEV='2026.12.10.3';
+const PAGEV='2026.12.10.4';
 function cmpV(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 async function checkUpdate(){const m=document.getElementById('vchkm');
   if(location.protocol==='file:'){m.textContent='This is an offline copy: download the repository again to get a newer version.';return}
@@ -767,9 +767,16 @@ function zoom(d){zoomTo(ZOOM*(d>0?1.7:1/1.7),null,null,true)}
 $('zi').onclick=()=>zoom(1);$('zo').onclick=()=>zoom(-1);
 box.addEventListener('wheel',e=>{e.preventDefault();zoomTo(ZOOM*Math.exp(-e.deltaY*(e.ctrlKey?0.012:e.deltaMode===1?0.05:0.0016)),e.clientX,e.clientY)},{passive:false});
 let pinch=null;const tdist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
-box.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=[tdist(e.touches),ZOOM];e.preventDefault()}},{passive:false});
-box.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();zoomTo(pinch[1]*tdist(e.touches)/pinch[0],(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2)}},{passive:false});
-box.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+// 10 Dec (user): finger input. The page handles touch itself: one finger drags the map, two fingers zoom on the point between
+// them and move the map with them; a tap still clicks. The browser's own touch scrolling is off inside the map.
+let TG=null;const tmid=ts=>[(ts[0].clientX+ts[1].clientX)/2,(ts[0].clientY+ts[1].clientY)/2];
+const tOne=t=>({m:1,x:t.clientX,y:t.clientY,sl:box.scrollLeft,st:box.scrollTop}),tTwo=ts=>({m:2,d:Math.max(1,tdist(ts)),z:ZOOM,c:tmid(ts)});
+box.addEventListener('touchstart',e=>{const ts=e.touches;if(ts.length===1)TG=tOne(ts[0]);else if(ts.length===2){TG=tTwo(ts);e.preventDefault()}},{passive:false});
+box.addEventListener('touchmove',e=>{const ts=e.touches;if(!TG)return;e.preventDefault();
+  if(ts.length===1){if(TG.m!==1)TG=tOne(ts[0]);box.scrollLeft=TG.sl-(ts[0].clientX-TG.x);box.scrollTop=TG.st-(ts[0].clientY-TG.y)}
+  else if(ts.length>=2){if(TG.m!==2)TG=tTwo(ts);const c=tmid(ts);box.scrollLeft-=c[0]-TG.c[0];box.scrollTop-=c[1]-TG.c[1];TG.c=c;zoomTo(TG.z*tdist(ts)/TG.d,c[0],c[1])}},{passive:false});
+box.addEventListener('touchend',e=>{const ts=e.touches;TG=ts.length===1?tOne(ts[0]):ts.length>=2?tTwo(ts):null});
+box.addEventListener('touchcancel',()=>TG=null);
 let drag=null;box.addEventListener('mousedown',e=>{drag=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop]});window.addEventListener('mouseup',()=>drag=null);
 window.addEventListener('mousemove',e=>{if(drag){box.scrollLeft=drag[2]-(e.clientX-drag[0]);box.scrollTop=drag[3]-(e.clientY-drag[1])}
   const t=e.target&&e.target.dataset&&e.target.dataset.t,tip=$('tip');if(t){tip.textContent=t+'  ['+conf(t)+']';tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-350)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.display='none'});
