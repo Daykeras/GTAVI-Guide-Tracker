@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: Events tab and event areas
+
+- Events is now its own tab at the top: Checklist, Events, Vehicles, Wildlife, Gear, About. Checklist keeps Collectibles and stunts, Nearest missing and Containers.
+- Events with no fixed start place but tied by the game to certain areas now show those areas: select the event and the areas are outlined and named on the map. Example: the Dumpster lawyer can start near you anywhere in Vice City, Ocean Beach or Washington Beach (game data: the event's place tags and the map shapes that carry them). 28 events get areas this way.
+- About 16 random events still have no place on the map: they are not tied to an area, or their area tags have no shape found in the map files. Where only some versions of an event are tied to an area, its Where line says so.
+- Vehicle builds and dragway figures are rebuilt from the new proven builds, which leave out parts the shops do not sell (such as the Full Intake Upgrade). The best rating of each vehicle and standout equals its proven maximum. Dragway figures now cover 517 vehicles and standouts (218 before); on the 218 that had them, most quarter-mile speeds are the same or a little lower, because builds that used unsold parts are gone, and a few are higher from a better search. 102 can reach 175 mph for the Top Speed challenge. Dragway figures come from a search started at the proven builds, not a full proof.
+- Not changed: collectibles, the event list and the save checks.
+
 ## 2026-12-10: finger control on the map
 
 - On touch screens the map now handles fingers itself: one finger drags the map, and a pinch zooms on the point between your fingers and moves with them. A tap still selects a mark.
