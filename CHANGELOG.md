@@ -3,6 +3,17 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: unsold intake removed, dragway speeds, optimizer map
+
+- Builds no longer buy the Full Intake Upgrade or Upgraded Air Filter. Game data: both are flagged only for a shop style that no shop uses, and the shop menu leaves such parts out. Player report: no Intakes menu for them at Stockyard, One-Eyed Willie's or Euroform, even on cars that come with one (Dragon Gate Furia, Andrew Node's Thrax, 1010 Cheetah). Special versions that come with one keep it as a factory part. One Elegy body kit (Custom Street Racing Build) has the same flag and is also left out.
+- The optimizer results were searched again without these parts. Best combined went down on 314 of 515 vehicles (median 8 points, most 26 on the Montagne); none went up. Builds that never used them are still the proven ones. The changed builds come from the search and are not yet proven by full enumeration; that run is going.
+- Bike exhausts were checked the same way: their shop style is sold (player report: Two Wheel Fury offers the SFB 1000 exactly the three exhausts the game data lists), so they stay.
+- New Quarter mile column, the default sort: the speed after a quarter mile at the Gellhorn Dragway, with its build. With Advanced on, Dragway 929 m (the whole painted strip, start lights to the last marker, from the map data), Top speed and Snorkel columns show too. A 175+ tag marks vehicles that reach 175 mph on the strip (the Top Speed challenge). These speeds come from a fast search, not a full proof, and nitrous is not in the model. Vehicles whose dragway build used the unsold intake show no dragway speed until that search is run again.
+- Under Best combined the table shows that build's own road + off-road split.
+- Parts named after a shop style now list that style's shop first (for example Classic Muscle Setup lists Capri Classic first).
+- Clicking a vehicle in the Optimizer shows only that vehicle on the map and zooms to it. The Vehicles and Standouts tabs keep their own map selections.
+- Nothing else changed. Not tested in game: the new builds and the dragway speeds.
+
 ## 2026-12-09: update check, and two standouts proven
 
 - A Check for update button sits next to the version. It reads the published page, and when that is newer it loads the new version fresh instead of from the browser's cache. On an offline copy it says to download the repository again.
