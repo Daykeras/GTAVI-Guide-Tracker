@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: standouts get kit builds on the dragway
+
+- A full build kit replaces every part a standout comes with, so a standout with a kit is the base vehicle. The dragway figures for standouts now count the base vehicle's kit builds where they are faster, as the ratings already did. Example: Moses' Sultan now reaches 175.2 mph by the end of the strip with a Lowrider Build kit, like the base Sultan, and shows the distance to its top speed.
+- 9 vehicles now pass 175 mph by the end of the strip: the four Furias, the Black Widow and Seaspray Emerus, Raul's Tempesta, the Sultan and Moses' Sultan. The two Sultans pass it by only 0.2 mph in the rating model, in the last metres of the strip; not tested in the game.
+- 26 standouts get slightly higher dragway figures and 35 get a new or changed top-speed distance. The two standouts with handling of their own are left as they were.
+- Not changed: ratings, best builds, events, collectibles and the save checks.
+
 ## 2026-12-10: Events tab and event areas
 
 - Events is now its own tab at the top: Checklist, Events, Vehicles, Wildlife, Gear, About. Checklist keeps Collectibles and stunts, Nearest missing and Containers.
