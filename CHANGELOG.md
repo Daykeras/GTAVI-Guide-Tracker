@@ -3,6 +3,15 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: hide seen, a quieter map, and car transporters
+
+- "hide done" is now "hide seen" on every tab. It hides seen or done things from the lists only, is off by default, and the page remembers your choice in this browser.
+- The map now shows by default only one-time things you have not seen or done yet (collectibles, standouts, weapon variants, clothing, events that do not repeat). Things that respawn (vehicles, animals, base weapons, shop cosmetics, the 2 repeatable events) show only when you select their card or row. A seen one-time thing also shows when you select it. The Containers tab is unchanged.
+- Vehicle and standout cards: the small box is now a "seen" tick. A loaded save ticks what it shows as found in the Compendium; anything else can be ticked by hand. Clicking the picture now opens the card like the rest of it.
+- Vehicles with 40 or fewer parking spots show each exact spot as a ringed dot, with the 250 m squares faded behind. The Thrax note says both its spots are inside buildings.
+- Car transporters (game data): a transporter carries one car from a list of 120 models, some spots narrowed to a few. Every car the transporters can carry shows their spots as yellow diamonds with its chance, about 1 load in 120 for the Thrax at 11 spots (one of the three at Boone Speedway). Not traced: whether a parked transporter always has a car on it.
+- Not changed: ratings, builds, speeds, the event and collectible data, and the save checks.
+
 ## 2026-12-10: how you get each event's unique things
 
 - Events tab: 24 events now say "How you get them": what you do to receive the clothing, watch, weapon or vehicle the event gives, and how it can be missed. Each line says whether it comes from game data (the event's script or layout), a player report or player guides, and what is not traced (for example how the "Did you win?" robbery's safe opens).
