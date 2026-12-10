@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: wider optimizer table with Advanced
+
+- With Advanced on, the Optimizer hides the map so the table has the full width; turning Advanced off brings the map back. Other tabs keep the map.
+- Advanced adds two columns: Combined, no kit (the best combined without a build kit) and Kit gain (how much a build kit adds to best combined). Both can be sorted.
+- Column headers wrap with Advanced on, so the table fits a 1024-pixel-wide window, Strength and Snorkel included. Tested in one browser only.
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: unsold intake removed, dragway speeds, optimizer map
 
 - Builds no longer buy the Full Intake Upgrade or Upgraded Air Filter. Game data: both are flagged only for a shop style that no shop uses, and the shop menu leaves such parts out. Player report: no Intakes menu for them at Stockyard, One-Eyed Willie's or Euroform, even on cars that come with one (Dragon Gate Furia, Andrew Node's Thrax, 1010 Cheetah). Special versions that come with one keep it as a factory part. One Elegy body kit (Custom Street Racing Build) has the same flag and is also left out.
