@@ -66,7 +66,7 @@ details.panel li{margin:3px 0}code{font:12px ui-monospace,Consolas,monospace;col
 #picbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;cursor:zoom-out}
 #picbox img{width:min(92vw,768px);height:auto;border-radius:6px;image-rendering:auto}
 </style></head><body>
-<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.9</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
+<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.10</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
 <div id="drop"><b>Load a save</b><input type="file" id="file"><span id="st">No save loaded: the page lists everything it tracks and where it is. Load a decrypted save (a file that starts with JSAV, such as a Save Garage download) to tick off what is done, or tick things by hand: your ticks are kept in this browser.</span></div></header>
 <div id="sum"></div>
 <div id="tabs"></div>
@@ -84,7 +84,7 @@ const PART={},PARTW={};let READY=false;
 window.__part=(n,o)=>{PART[n]=o;if(n==='an')for(const a of D.animals)a.cells=o.c[a.id]?(o.raw[a.id]?o.c[a.id]:unCg(o.c[a.id])):[];
   if(n==='vh'){D.vzones=o.z;for(const v of D.vehicles){const e=o.v[v.id];if(e){v.cells=e.raw?e.c:unCg(e.c);v.tz=e.tz||[]}}}
   if(n==='map'&&window.__mapReady)window.__mapReady(o);else if(READY&&n!=='map')render()};
-const PAGEV='2026.12.09.9';
+const PAGEV='2026.12.09.10';
 function cmpV(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 async function checkUpdate(){const m=document.getElementById('vchkm');
   if(location.protocol==='file:'){m.textContent='This is an offline copy: download the repository again to get a newer version.';return}
@@ -408,8 +408,8 @@ function vDet(recs,where,inOpt,nr){
   if(r.nc)h+=`<p class="small">${esc(r.nc)}</p>`;
   if(r.dg)h+=`<p class="small"><b>Gellhorn Dragway:</b> quarter mile (402 m) <b>${dgTxt(r.dg[0])}</b> · end of the strip (929 m) <b>${dgTxt(r.dg[1])}</b>${r.dg[1]!=null&&r.dg[1]>=175?' <span class="chip">reaches 175 mph: Top Speed challenge</span>':''} · top speed ${oBest(r,3)} mph. Speed from a standing start in the rating model, each with its own best build (a fast search, not every build rated). Nitrous is not in the model.</p>`;
   const S=r.s||[0,0,0,0,0];
-  h+=`<table class="vb"><thead><tr><th>Build (click one)</th><th>Road</th><th>Off-road</th><th>Combined</th><th>Top speed</th><th>Strength</th></tr></thead><tbody><tr class="vbr ${VB<0?'on':''}" data-vb="-1"><td>As found</td>${r.s?r.s.map((v,j)=>`<td>${vFmt(v,j)}</td>`).join(''):'<td colspan="5" class="mut">not rated</td>'}</tr>`+
-    r.b.map((b,i)=>`<tr class="vbr ${VB===i?'on':''}" data-vb="${i}"><td>${esc(b[0])}${b[2]?' <span class="cf" title="Every build of this vehicle was rated: nothing beats this one">proven</span>':''}${String(b[4]).startsWith('ach_')?' <span class="chip" title="Found by a fast search from the proven builds, not by rating every build">fast search</span>':''}</td>${b[1].map((v,j)=>{const d=v==null?0:Math.round((v-S[j])*10)/10;return `<td>${vFmt(v,j)}${r.s&&d>0?`<small class="up">+${j===4?d.toFixed(1):d}</small>`:''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
+  h+=`<table class="vb"><thead><tr><th>Build (click one)</th><th>Road</th><th>Off-road</th><th>Combined</th><th title="The highest speed the build can reach on a long straight, however long it takes">Top speed</th><th>Strength</th></tr></thead><tbody><tr class="vbr ${VB<0?'on':''}" data-vb="-1"><td>As found</td>${r.s?r.s.map((v,j)=>`<td>${vFmt(v,j)}</td>`).join(''):'<td colspan="5" class="mut">not rated</td>'}</tr>`+
+    r.b.map((b,i)=>`<tr class="vbr ${VB===i?'on':''}" data-vb="${i}"><td>${esc(b[0])}${b[2]?' <span class="cf" title="Every build of this vehicle was rated: nothing beats this one">proven</span>':''}${String(b[4]).startsWith('ach_')?' <span class="chip" title="Found by a fast search from the proven builds, not by rating every build">fast search</span>':''}${b[5]?`<br><small class="mut">Dragway: ${dgTxt(b[5][0])} at 402 m · ${dgTxt(b[5][1])} at 929 m</small>`:''}</td>${b[1].map((v,j)=>{const d=v==null?0:Math.round((v-S[j])*10)/10;return `<td>${vFmt(v,j)}${r.s&&d>0?`<small class="up">+${j===4?d.toFixed(1):d}</small>`:''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
   h+=VB>=0&&r.b[VB]?vParts(r.b[VB]):'<p class="small">Click a build to see its parts and the mod shops that carry them.</p>';
   if(r.reg)h+=`<p class="small">Registration: ${esc(r.reg)}.</p>`;
   return h+'</div>'}

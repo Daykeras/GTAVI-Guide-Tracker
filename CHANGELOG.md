@@ -3,6 +3,12 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: dragway speeds on the build rows
+
+- The two dragway builds of a vehicle now show both their speeds under the build name: at 402 m (quarter mile) and at 929 m (end of the strip). One build can be fastest at the quarter mile and the other at the end of the strip; the Top speed column is the highest speed on a long straight, however long that takes, so it can be higher on a build that is slower at the end of the strip.
+- Hovering over the Top speed heading in the build table says the same.
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: wider optimizer table with Advanced
 
 - With Advanced on, the Optimizer hides the map so the table has the full width; turning Advanced off brings the map back. Other tabs keep the map.
