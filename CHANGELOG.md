@@ -3,6 +3,16 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: event filters for things to get, missed on this save
+
+- Events tab, new filter "spawns something this page tracks": 71 events that spawn or give an animal, a standout, a weapon, a collectible or a permanent clothing or tattoo unlock. Each row shows tags for what it gives; hovering a tag says what kind it is and how the link was made (game data, or my reading where an animal is tied to an event by position).
+- Clothing counts only when it is a permanent unlock: game data shows all of its items go into the save's unlock table. Clothing that is only given as an award has to be saved to the wardrobe and can be lost, so it is left out (for example the Sahara Mirage Cap and the Hollow Earth T-Shirt).
+- With a save loaded, new filter "missed on this save": events that give something the save does not have, finished events included. Tags show a tick or "missing:". "Finished without it: needs a reset" shows only when the event is done in the save, the thing does not also spawn in the wild, and every other event that gives it is done too.
+- The Sahara Mirage Cap now names its source: it follows the random event Sahara delivery (porch pirate). Game data: the story flow gives it after a flag that only that event's script sets.
+- The two event watches (Blanc Giroux watch 8 and 9) are now checked against a loaded save on the Events tab; before, the check never matched them.
+- Optimizer with Advanced on: Top speed shows the speed reached and how long a straight it needs, for example 181 (after 1.2 km / 0.8 mi). So far only 2 vehicles have this; the rest come with the dragway rerun that is going.
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version. Tested in one browser with copies of one player's saves.
+
 ## 2026-12-09: dragway speeds on the build rows
 
 - The two dragway builds of a vehicle now show both their speeds under the build name: at 402 m (quarter mile) and at 929 m (end of the strip). One build can be fastest at the quarter mile and the other at the end of the strip; the Top speed column is the highest speed on a long straight, however long that takes, so it can be higher on a build that is slower at the end of the strip.
