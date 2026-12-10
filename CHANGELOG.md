@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: cars on transporters, trailers and flatbeds
+
+- Each vehicle's map now marks every parked carrier that can be holding it, as yellow diamonds: car transporters parked on their own, transporters hitched behind parked pickups and SUVs, Benson and Tipper flatbeds wearing a matching livery, motorbike trailers and boat trailers. Hover a mark for the chance it is carrying that vehicle and how many it picks from (game data).
+- How a carrier picks (game data and game code): one vehicle, picked evenly from its list (120 cars for a transporter, 124 for a Benson or Tipper bed), narrowed at some spots to a few models. A parked carrier has no chance roll, so it always carries something unless the game cannot load the model at that moment. The Thrax is about 1 in 120 at most of its 71 marks.
+- Not on the map: towed transporters in road traffic (no traffic schedule spawns one) and cars on a Tow Truck hook (no spawn data gives a tow truck the livery that opens its slot). Not traced: where flatbed liveries come from when the spawn data does not set them.
+- Not changed: ratings, builds, speeds, the event and collectible data, and the save checks.
+
 ## 2026-12-10: hide seen, a quieter map, and car transporters
 
 - "hide done" is now "hide seen" on every tab. It hides seen or done things from the lists only, is off by default, and the page remembers your choice in this browser.
