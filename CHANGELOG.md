@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: how you get each event's unique things
+
+- Events tab: 24 events now say "How you get them": what you do to receive the clothing, watch, weapon or vehicle the event gives, and how it can be missed. Each line says whether it comes from game data (the event's script or layout), a player report or player guides, and what is not traced (for example how the "Did you win?" robbery's safe opens).
+- Corrections (game data): the B&G Ark Royal Quantum is Blanc Giroux watch 9 itself, not a second item, so the robbery no longer lists it twice. The Speedy Boomazoom is parked in a garage in Little Cuba and is not given by the grandma scooter race. The Midlife Crisis VF5 lies at the Kelly County airstrip of the "Shady plane deal" event, not the Wild Hog Point one.
+- Event watches now also appear in the event's unique things. The Lifeguard tower shades note that Manny hands them over after the event (player report).
+- Nothing else changed: filters, save checks, ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: event clothing in unique things
 
 - On the Events tab, an event's "Unique things in it" now names the clothing it gives (game data: the award table, or the unlock table where the event gives no award). 13 events gained an entry, among them the Dodos Rising Cap for the polar bear freeway protest and the Sahara Mirage Cap for Sahara delivery (porch pirate). Circles of Hell House already named its top, so it is not listed twice.
