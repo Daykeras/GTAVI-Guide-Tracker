@@ -3,6 +3,12 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: missed on this save lists only missed events
+
+- With a save loaded, the Events filter "missed on this save" now lists only events the save has finished or closed while something only that event gives is still missing (the same rule as the "finished without it: needs a reset" tag). Before, it also listed events not done yet; those belong under "spawns something tracked".
+- The Sahara Mirage Cap comes after a phone message some time after Sahara delivery (porch pirate) ends, so that event can show as missed until the message arrives.
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version. Tested in one browser with copies of one player's saves.
+
 ## 2026-12-09: clothing rows restored
 
 - The 25 clothing rows removed in the previous version are back (210 on Clothing and unlocks). That change was wrong: player report shows the Gator Howling Moon T-Shirt and the Akedo Bucket Hat are normal permanent wardrobe items, and game data lists them as ordinary garments. Whether an award writes unlock ids does not decide whether its clothing is permanent.

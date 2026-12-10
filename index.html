@@ -66,7 +66,7 @@ details.panel li{margin:3px 0}code{font:12px ui-monospace,Consolas,monospace;col
 #picbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;cursor:zoom-out}
 #picbox img{width:min(92vw,768px);height:auto;border-radius:6px;image-rendering:auto}
 </style></head><body>
-<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.13</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
+<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.09.14</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
 <div id="drop"><b>Load a save</b><input type="file" id="file"><span id="st">No save loaded: the page lists everything it tracks and where it is. Load a decrypted save (a file that starts with JSAV, such as a Save Garage download) to tick off what is done, or tick things by hand: your ticks are kept in this browser.</span></div></header>
 <div id="sum"></div>
 <div id="tabs"></div>
@@ -84,7 +84,7 @@ const PART={},PARTW={};let READY=false;
 window.__part=(n,o)=>{PART[n]=o;if(n==='an')for(const a of D.animals)a.cells=o.c[a.id]?(o.raw[a.id]?o.c[a.id]:unCg(o.c[a.id])):[];
   if(n==='vh'){D.vzones=o.z;for(const v of D.vehicles){const e=o.v[v.id];if(e){v.cells=e.raw?e.c:unCg(e.c);v.tz=e.tz||[]}}}
   if(n==='map'&&window.__mapReady)window.__mapReady(o);else if(READY&&n!=='map')render()};
-const PAGEV='2026.12.09.13';
+const PAGEV='2026.12.09.14';
 function cmpV(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 async function checkUpdate(){const m=document.getElementById('vchkm');
   if(location.protocol==='file:'){m.textContent='This is an offline copy: download the repository again to get a newer version.';return}
@@ -338,7 +338,7 @@ function tabEv(){
   const q=EQ.toLowerCase().trim(),keep=x=>{const r=x.e;
     if(q&&!q.split(/\s+/).every(w=>r._s.includes(w)))return false;
     if(EM=='early'&&!(r.stage!=null||r.chain||r.lostBy||r.opensAfter||lim(r)))return false;if(EM=='chain'&&!r.lostBy)return false;if(EM=='story'&&r.stage==null)return false;if(EM=='char'&&!lim(r))return false;
-    if(EM=='rep'&&!r.repeatable)return false;if(EM=='disc'&&r.kind!='discoverable')return false;if(EM=='stat'&&!(r.stats&&r.stats.length))return false;if(EM=='unread'&&!r.unread)return false;if(EM=='unique'&&!r.rewards.length)return false;if(EM=='coll'&&!evThings()[r.id])return false;if(EM=='permmiss'&&!evMissPerm(r.id).length)return false;
+    if(EM=='rep'&&!r.repeatable)return false;if(EM=='disc'&&r.kind!='discoverable')return false;if(EM=='stat'&&!(r.stats&&r.stats.length))return false;if(EM=='unread'&&!r.unread)return false;if(EM=='unique'&&!r.rewards.length)return false;if(EM=='coll'&&!evThings()[r.id])return false;if(EM=='permmiss'&&!evNeedsReset(r))return false;
     if(EM=='now'&&['notyet','off'].includes(sceneSt(r)))return false;if(EM=='hand'&&!byHand(r))return false;if(x.missed&&EM!='permmiss')return false;
     if(EC&&!can(r,EC))return false;if(EA&&!r._areas.includes(EA))return false;if(ET&&!r.hours.length)return false;if(HIDE&&x.done&&EM!='permmiss')return false;return true};
   const lost=M.events.filter(x=>x.missed),left=M.events.filter(x=>!x.done&&!x.missed),later=left.filter(x=>sceneSt(x.e)==='notyet').length,hand=left.filter(x=>byHand(x.e)).length;
@@ -489,8 +489,11 @@ const permOwn=x=>{if(!SAVE)return null;if(x.it&&x.it.length)return SAVE.unl?x.it
 const evMissPerm=id=>(evThings()[id]||[]).filter(x=>permOwn(x)===false);
 const evMissPermOnly=id=>evMissPerm(id).filter(x=>x.it&&x.it.length);
 const evGone=r=>{try{return!!(SAVE&&(evIsDone(r)||evMissed(r)))}catch(e){return false}};
-const evChips=r=>{const L0=evThings()[r.id]||[];if(!L0.length)return'';const evOpenElse=(x,id)=>(x.evs||[]).some(o=>{if(o===id)return false;const e=EV.find(z=>z.id===o);return e&&!evGone(e)});   // another event that spawns it is still open
-const rs=SAVE&&evMissPerm(r.id).some(x=>!x.wild&&!evOpenElse(x,r.id))&&evGone(r)?' <span class="chip warn" title="This save has finished or closed the event but lacks something it gives. One-time events do not come back by themselves; the Save Garage event reset makes it happen again.">finished without it: needs a reset</span>':'';const L=[...L0].sort((a,b)=>(permOwn(b)===false)-(permOwn(a)===false));const sh=L.slice(0,3).map(x=>{const o=permOwn(x);return' <span class="chip'+(o===false?' warn':'')+'" title="'+esc(x.k+(x.how?': '+x.how:'')+(o===true?' (this save has it)':o===false?' (this save does not have it'+(x.wild?'; it also lives in the wild, so no reset is needed for it':'')+')':''))+'">'+(o===true?'&#10003; ':o===false?'missing: ':'')+esc(x.n)+'</span>'}).join('');return rs+sh+(L.length>3?' <span class="chip" title="'+esc(L.slice(3).map(x=>x.n).join(', '))+'">+'+(L.length-3)+' more</span>':'')};
+const evOpenElse=(x,id)=>(x.evs||[]).some(o=>{if(o===id)return false;const e=EV.find(z=>z.id===o);return e&&!evGone(e)});   // another event that spawns it is still open
+// 9 Dec (user): missed = the save has finished or closed the event, and something only it gives is still missing
+const evNeedsReset=r=>!!(SAVE&&evGone(r)&&evMissPerm(r.id).some(x=>!x.wild&&!evOpenElse(x,r.id)));
+const evChips=r=>{const L0=evThings()[r.id]||[];if(!L0.length)return'';
+const rs=evNeedsReset(r)?' <span class="chip warn" title="This save has finished or closed the event but lacks something it gives. One-time events do not come back by themselves; the Save Garage event reset makes it happen again.">finished without it: needs a reset</span>':'';const L=[...L0].sort((a,b)=>(permOwn(b)===false)-(permOwn(a)===false));const sh=L.slice(0,3).map(x=>{const o=permOwn(x);return' <span class="chip'+(o===false?' warn':'')+'" title="'+esc(x.k+(x.how?': '+x.how:'')+(o===true?' (this save has it)':o===false?' (this save does not have it'+(x.wild?'; it also lives in the wild, so no reset is needed for it':'')+')':''))+'">'+(o===true?'&#10003; ':o===false?'missing: ':'')+esc(x.n)+'</span>'}).join('');return rs+sh+(L.length>3?' <span class="chip" title="'+esc(L.slice(3).map(x=>x.n).join(', '))+'">+'+(L.length-3)+' more</span>':'')};
 function scrollToEl(sel){setTimeout(()=>{const e=document.querySelector('#pane '+sel);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},60)}
 function goOpt(k){OQ='';OKD='';OCL='';OSO='';OST=0;OOPEN=k;VB=-1;VEXP.clear();VVAR=0;setTab('opt');oFocus();scrollToEl('tr[data-ok="'+k+'"]')}
 function goGuide(k){const r=optIdx().byKey[k];if(!r)return;VB=-1;VEXP.clear();
