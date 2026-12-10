@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: permanent clothing only
+
+- The tracker now lists only clothing that becomes a permanent unlock. Game data: an award either writes unlock ids into the save's unlock table for its clothing (permanent), or only hands over the items, which have to be saved to the limited wardrobe and can be lost. In copies of one player's saves, no received award of the second kind turned an unlock on.
+- 25 award rows were removed from Clothing and unlocks (185 left), among them the Sahara Mirage Cap, the Hollow Earth T-Shirt, the yard-sale items, the Ajax T-shirts, and the clothing given after Watch It and Thrillbillies.
+- The clothing pick-ups on Collectibles and stunts and everything on All cosmetics are permanent and stay.
+- The Events filter is renamed "spawns something tracked".
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: event filters for things to get, missed on this save
 
 - Events tab, new filter "spawns something this page tracks": 71 events that spawn or give an animal, a standout, a weapon, a collectible or a permanent clothing or tattoo unlock. Each row shows tags for what it gives; hovering a tag says what kind it is and how the link was made (game data, or my reading where an animal is tied to an event by position).
