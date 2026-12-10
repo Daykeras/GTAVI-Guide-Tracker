@@ -3,6 +3,14 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-09: clothing rows restored
+
+- The 25 clothing rows removed in the previous version are back (210 on Clothing and unlocks). That change was wrong: player report shows the Gator Howling Moon T-Shirt and the Akedo Bucket Hat are normal permanent wardrobe items, and game data lists them as ordinary garments. Whether an award writes unlock ids does not decide whether its clothing is permanent.
+- On the Events tab, clothing an event gives now counts as yours once either character has received its award (save data). The Sahara Mirage Cap is back with its source, the random event Sahara delivery (porch pirate).
+- The Sahara Mirage Cap and the Dodos Rising Cap each come in a Jason and a Lucia version (game data). The game's menu data puts both under Wardrobe > Accessories > Headwear > Baseball Caps > Merch (player confirmed for the Sahara cap).
+- Not traced: what marks the clothing that has to be saved to the limited wardrobe; no such item is known to be in this tracker.
+- Nothing else changed: ratings, builds and speeds are the same as in the previous version.
+
 ## 2026-12-09: permanent clothing only
 
 - The tracker now lists only clothing that becomes a permanent unlock. Game data: an award either writes unlock ids into the save's unlock table for its clothing (permanent), or only hands over the items, which have to be saved to the limited wardrobe and can be lost. In copies of one player's saves, no received award of the second kind turned an unlock on.
