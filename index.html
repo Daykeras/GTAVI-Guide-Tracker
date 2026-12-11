@@ -68,7 +68,7 @@ details.panel li{margin:3px 0}code{font:12px ui-monospace,Consolas,monospace;col
 #picbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;cursor:zoom-out}
 #picbox img{width:min(92vw,768px);height:auto;border-radius:6px;image-rendering:auto}
 </style></head><body>
-<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.10.6</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
+<header><div class="ttl"><h1>GTA VI Guide Tracker</h1><div class="vrow"><a class="ver" href="https://github.com/Daykeras/GTAVI-Guide-Tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed in each version">v2026.12.10.7</a><button class="vchk" id="vchk" type="button" title="Check the published site for a newer version and load it fresh">Check for update</button><span class="vchkm" id="vchkm"></span></div></div>
 <div id="drop"><b>Load a save</b><input type="file" id="file"><span id="st">No save loaded: the page lists everything it tracks and where it is. Load a decrypted save (a file that starts with JSAV, such as a Save Garage download) to tick off what is done, or tick things by hand: your ticks are kept in this browser.</span></div></header>
 <div id="sum"></div>
 <div id="tabs"></div>
@@ -86,7 +86,7 @@ const PART={},PARTW={};let READY=false;
 window.__part=(n,o)=>{PART[n]=o;if(n==='an')for(const a of D.animals)a.cells=o.c[a.id]?(o.raw[a.id]?o.c[a.id]:unCg(o.c[a.id])):[];
   if(n==='vh'){D.vzones=o.z;for(const v of D.vehicles){const e=o.v[v.id];if(e){v.cells=e.raw?e.c:unCg(e.c);v.tz=e.tz||[]}}}
   if(n==='map'&&window.__mapReady)window.__mapReady(o);else if(READY&&n!=='map')render()};
-const PAGEV='2026.12.10.6';
+const PAGEV='2026.12.10.7';
 function cmpV(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 async function checkUpdate(){const m=document.getElementById('vchkm');
   if(location.protocol==='file:'){m.textContent='This is an offline copy: download the repository again to get a newer version.';return}
@@ -402,8 +402,13 @@ function vSeen(x){const c=x.v?'vh':'it',id=String(x.v?x.v.id:x.it.ids[0]),fromSa
 function vCard(attr,sel,x,o,r,name,sub,col,nr){
   return `<div class="v vcard ${x.done?'done':''} ${sel?'sel':''}" ${attr}><div class="vt">${col?`<span class="sw" style="background:${col};border-radius:0;margin:0"></span>`:''}${vSeen(x)}</div>${pic(o).replace('class="pic"','class="vpic"').replace(' (click to enlarge)',': click to open the card')}<div class="mf">${esc(r&&r.mk||'')}</div><div class="nm">${esc(name)}${edB(o)}</div><div class="small">${esc(sub)}</div>${vStats(r&&r.s)}${nr?`<div class="small ${nr[0]==='A'?'warn':'mut'}">${nr[0]==='A'?'Can&#8217;t be registered':nr[0]==='D'||nr[0]==='L'?'Not rated: outside the optimizer':'Not rated yet'}</div>`:''}</div>`}
 const shopTxt=l=>l.length?'Sold at: '+l.map(i=>esc(PART.opt.shops[i])).join('; '):'<span class="warn">No shop found for it</span>';
-function vParts(b){const alt=b[3].some(p=>p[3].length);
-  return `<div class="small" style="margin-top:8px"><b>${esc(b[0])}</b>: parts in buying order.${alt?' "+ more" opens parts that do the same job here: the same effect on the ratings and strength, and they fit this build (game data, matched by the optimizer).':''}</div><ol class="vp">`+b[3].map((p,i)=>{const id=VB+':'+i,op=VEXP.has(id);
+// 10 Dec (user): flag every standout build that replaces parts the standout came with (build_vehicle_data.py rec.bx:
+// 'kit' = a full build kit, which replaces all of them, paint included; else [[build part, [own parts it replaces]]]).
+function soTxt(r,i){const x=r.bx&&r.bx[i];if(!x)return '';if(x==='kit')return 'This build uses a full build kit. A kit replaces every part this standout came with, its unique paint, wheels and look included, so the car is then the base vehicle with the kit (game data).';
+  return 'This build replaces parts this standout came with (game data): '+x.map(([w,l])=>w+' replaces its '+l.map(n=>n==='an unnamed part'?'own '+(w==='Wheel and tyre package'?'wheel setup (a part with no name in the game files)':'part (no name in the game files)'):n).join(', ')).join('; ')+'. Parts the shops sell for the base vehicle, and its wear and dirt, are not counted.'}
+function soBreak(r,i){const x=r.bx&&r.bx[i];if(!x)return '';return ` <span class="chip warn" title="${esc(soTxt(r,i))}">${x==='kit'?'kit: replaces standout':'changes standout parts'}</span>`}
+function vParts(b,r){const alt=b[3].some(p=>p[3].length);
+  return `<div class="small" style="margin-top:8px"><b>${esc(b[0])}</b>: parts in buying order.${r&&soTxt(r,VB)?'<div class="warn">'+esc(soTxt(r,VB))+'</div>':''}${alt?' "+ more" opens parts that do the same job here: the same effect on the ratings and strength, and they fit this build (game data, matched by the optimizer).':''}</div><ol class="vp">`+b[3].map((p,i)=>{const id=VB+':'+i,op=VEXP.has(id);
     return `<li><div><b>${esc(p[1])}</b> <span class="mut">${esc(p[0])}</span>${p[3].length?` <button class="vmore" data-vexp="${id}">${op?'hide':'+'+p[3].length+' more'}</button>`:''}</div><div class="small">${shopTxt(p[2])}</div>${p[4]?`<div class="small warn">${esc(p[4])}</div>`:''}${op?'<ul class="valt">'+p[3].map(a=>`<li>or <b>${esc(a[0])}</b><div class="small">${shopTxt(a[1])}</div></li>`).join('')+'</ul>':''}</li>`}).join('')+'</ol>'}
 function vDet(recs,where,inOpt,nr){
   let h='<div class="vdet">'+(where||'');
@@ -416,8 +421,8 @@ function vDet(recs,where,inOpt,nr){
   if(r.dg)h+=`<p class="small"><b>Gellhorn Dragway:</b> quarter mile (402 m) <b>${dgTxt(r.dg[0])}</b> · end of the strip (929 m) <b>${dgTxt(r.dg[1])}</b>${r.dg[1]!=null&&r.dg[1]>=175?' <span class="chip">reaches 175 mph: Top Speed challenge</span>':''} · top speed ${oBest(r,3)} mph. Speed from a standing start in the rating model, each with its own best build (a fast search, not every build rated). Nitrous is not in the model.</p>`;
   const S=r.s||[0,0,0,0,0];
   h+=`<table class="vb"><thead><tr><th>Build (click one)</th><th>Road</th><th>Off-road</th><th>Combined</th><th title="The highest speed the build can reach on a long straight, however long it takes">Top speed</th><th>Strength</th></tr></thead><tbody><tr class="vbr ${VB<0?'on':''}" data-vb="-1"><td>As found</td>${r.s?r.s.map((v,j)=>`<td>${vFmt(v,j)}</td>`).join(''):'<td colspan="5" class="mut">not rated</td>'}</tr>`+
-    r.b.map((b,i)=>`<tr class="vbr ${VB===i?'on':''}" data-vb="${i}"><td>${esc(b[0])}${b[2]?' <span class="cf" title="Every build of this vehicle was rated: nothing beats this one">proven</span>':''}${String(b[4]).startsWith('ach_')?' <span class="chip" title="Found by a fast search from the proven builds, not by rating every build">fast search</span>':''}${b[5]?`<br><small class="mut">Dragway: ${dgTxt(b[5][0])} at 402 m · ${dgTxt(b[5][1])} at 929 m</small>`:''}</td>${b[1].map((v,j)=>{const d=v==null?0:Math.round((v-S[j])*10)/10;return `<td>${vFmt(v,j)}${r.s&&d>0?`<small class="up">+${j===4?d.toFixed(1):d}</small>`:''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
-  h+=VB>=0&&r.b[VB]?vParts(r.b[VB]):'<p class="small">Click a build to see its parts and the mod shops that carry them.</p>';
+    r.b.map((b,i)=>`<tr class="vbr ${VB===i?'on':''}" data-vb="${i}"><td>${esc(b[0])}${soBreak(r,i)}${b[2]?' <span class="cf" title="Every build of this vehicle was rated: nothing beats this one">proven</span>':''}${String(b[4]).startsWith('ach_')&&!b[2]?' <span class="chip" title="Found by a fast search from the proven builds, not by rating every build">fast search</span>':''}${b[5]?`<br><small class="mut">Dragway: ${dgTxt(b[5][0])} at 402 m · ${dgTxt(b[5][1])} at 929 m</small>`:''}</td>${b[1].map((v,j)=>{const d=v==null?0:Math.round((v-S[j])*10)/10;return `<td>${vFmt(v,j)}${r.s&&d>0?`<small class="up">+${j===4?d.toFixed(1):d}</small>`:''}</td>`}).join('')}</tr>`).join('')+'</tbody></table>';
+  h+=VB>=0&&r.b[VB]?vParts(r.b[VB],r):'<p class="small">Click a build to see its parts and the mod shops that carry them.</p>';
   if(r.reg)h+=`<p class="small">Registration: ${esc(r.reg)}.</p>`;
   return h+'</div>'}
 function vGrp(rows,i,key,all){const g=key(rows[i]);if(i&&key(rows[i-1])===g)return'';const m=all.filter(x=>key(x)===g),d=m.filter(x=>x.done).length;return `<div class="vgh">${esc(g)} <span class="small">${SAVE?d+' / '+m.length+' found':m.length}</span></div>`}

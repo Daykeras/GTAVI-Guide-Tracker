@@ -3,6 +3,13 @@
 Newest first. The full trace notes stay in the research folder
 (`Claude-Work/docs/traces/`).
 
+## 2026-12-10: standout parts flagged, no-kit dragway builds, proven dragway rows
+
+- Standout builds now say which of the standout's unique parts a build removes: parts the base vehicle does not come with and no mod shop sells for it, unique paint included. Parts you can buy back for that vehicle, wheel kits included, are not counted. 233 standouts have builds flagged this way; builds with a full build kit say the kit replaces everything the standout came with.
+- Where a build kit gives a standout its fastest dragway build, the standout also gets a dragway build without a full build kit, so you can keep its look: 25 standouts get these rows (37 rows, quarter mile and end of the strip). Example: Moses' Sultan keeps its own parts and reaches 174.2 mph by the end of the strip, against 175.2 with a kit.
+- 15 dragway builds on 8 standouts are now marked proven: a search over every build found nothing faster. They are three Furias (Big Cat, Dragon Gate and the special version), the Black Widow and Seaspray Emerus, Raul's and the Mojito Tempesta, and Moses' Sultan's build without a kit. The full search stopped after these; the other dragway figures are still from the fast search and keep that label.
+- Not changed: ratings, best builds, dragway speeds, events, collectibles and the save checks.
+
 ## 2026-12-10: standouts get kit builds on the dragway
 
 - A full build kit replaces every part a standout comes with, so a standout with a kit is the base vehicle. The dragway figures for standouts now count the base vehicle's kit builds where they are faster, as the ratings already did. Example: Moses' Sultan now reaches 175.2 mph by the end of the strip with a Lowrider Build kit, like the base Sultan, and shows the distance to its top speed.
